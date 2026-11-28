@@ -13,331 +13,314 @@
 		ChevronDownOutline,
 		CloseOutline
 	} from 'flowbite-svelte-icons';
-	import {
-		Button,
-		Toggle,
-		Badge,
-		Checkbox,
-		Input,
-		Select,
-		Textarea,
-		Table,
-		TableBody,
-		TableBodyCell,
-		TableBodyRow,
-		TableHead,
-		TableHeadCell
-	} from 'flowbite-svelte';
+	import { Button, Toggle, Badge, Checkbox, Input, Select, Textarea, Table, TableBody, TableBodyCell, TableBodyRow, TableHead, TableHeadCell } from 'flowbite-svelte';
 
 	type SortKey = 'name' | 'category' | 'description' | 'createdAt' | 'status';
 	type Column = { key: SortKey; label: string };
 	type Toast = { type: 'success' | 'error'; text: string };
 
 	//#region Constants
-	const CATEGORIES_API = '/api/categories';
-	const API = '/api/subcategories';
-	const columns: Column[] = [
-		{ key: 'name', label: 'Sub Category' },
-		{ key: 'category', label: 'Category' },
-		{ key: 'description', label: 'Description' },
-		{ key: 'status', label: 'Status' },
-		{ key: 'createdAt', label: 'Created' }
-	];
-	// checkbox + columns + actions
-	const colSpan = columns.length + 2;
-	const emptyForm = { categoryId: '', name: '', description: '', isActive: true };
-	const pageSizeItems = [8, 16, 24, 50].map((n) => ({ value: String(n), name: String(n) }));
+		const CATEGORIES_API = '/api/categories';
+		const API = '/api/subcategories';
+		const columns: Column[] = [
+			{ key: 'name', label: 'Sub Category' },
+			{ key: 'category', label: 'Category' },
+			{ key: 'description', label: 'Description' },
+			{ key: 'status', label: 'Status' },
+			{ key: 'createdAt', label: 'Created' }
+		];
+	
+		const colSpan = columns.length + 2;
+		const emptyForm = { categoryId: '', name: '', description: '', isActive: true };
+		const pageSizeItems = [8, 16, 24, 50].map((n) => ({ value: String(n), name: String(n) }));
 	//#endregion
 
 	//#region State
-	let categories = $state<Category[]>([]);
-	let subcategories = $state<Subcategory[]>([]);
-	let loading = $state(true);
+		let categories = $state<Category[]>([]);
+		let subcategories = $state<Subcategory[]>([]);
+		let loading = $state(true);
 
-	// add / edit panel (one shared form)
-	let panel = $state<'add' | 'edit' | null>(null);
-	let editing = $state<Subcategory | null>(null);
-	let form = $state({ ...emptyForm });
-	let formError = $state('');
-	let busy = $state(false);
+		let panel = $state<'add' | 'edit' | null>(null);
+		let editing = $state<Subcategory | null>(null);
+		let form = $state({ ...emptyForm });
+		let formError = $state('');
+		let busy = $state(false);
 
-	// table
-	let search = $state('');
-	let filterCategoryId = $state('');
-	let sortKey = $state<SortKey>('createdAt');
-	let sortDir = $state<'asc' | 'desc'>('desc');
-	let pageSizeValue = $state('8');
-	let currentPage = $state(1);
-	let selected = $state<string[]>([]);
+		let search = $state('');
+		let filterCategoryId = $state('');
+		let sortKey = $state<SortKey>('createdAt');
+		let sortDir = $state<'asc' | 'desc'>('desc');
+		let pageSizeValue = $state('8');
+		let currentPage = $state(1);
+		let selected = $state<string[]>([]);
 
-	// row actions
-	let togglingId = $state<string | null>(null);
-	let confirmingId = $state<string | null>(null);
-	let deletingId = $state<string | null>(null);
+	
+		let togglingId = $state<string | null>(null);
+		let confirmingId = $state<string | null>(null);
+		let deletingId = $state<string | null>(null);
 
-	let toast = $state<Toast | null>(null);
-	let toastTimer: ReturnType<typeof setTimeout> | undefined;
+		let toast = $state<Toast | null>(null);
+		let toastTimer: ReturnType<typeof setTimeout> | undefined;
 	//#endregion
 
 	//#region Derived
-	const categoryNames = $derived(new Map(categories.map((c) => [c.id, c.name])));
-	const categoryName = (id: string) => categoryNames.get(id) ?? 'Unknown category';
+		const categoryNames = $derived(new Map(categories.map((c) => [c.id, c.name])));
+		const categoryName = (id: string) => categoryNames.get(id) ?? 'Unknown category';
 
-	const categoryItems = $derived(
-		categories.map((c) => ({
-			value: c.id,
-			name: `${c.name}${c.isActive === false ? ' (inactive)' : ''}`
-		}))
-	);
-	const categoryFilterItems = $derived([
-		{ value: '', name: 'All categories' },
-		...categories.map((c) => ({ value: c.id, name: c.name }))
-	]);
+		const categoryItems = $derived(
+			categories.map((c) => ({
+				value: c.id,
+				name: `${c.name}${c.isActive === false ? ' (inactive)' : ''}`
+			}))
+		);
+		const categoryFilterItems = $derived([
+			{ value: '', name: 'All categories' },
+			...categories.map((c) => ({ value: c.id, name: c.name }))
+		]);
 
-	const stats = $derived.by(() => {
-		const used = new Set(subcategories.map((s) => s.categoryId)).size;
-		return [
-			{
-				label: 'Total Sub Categories',
-				value: subcategories.length,
-				hint: 'Across all categories',
-				icon: LayersOutline,
-				tone: 'bg-green-50 text-green-600'
-			},
-			{
-				label: 'Categories In Use',
-				value: used,
-				hint: 'Have at least one sub category',
-				icon: CheckCircleOutline,
-				tone: 'bg-green-50 text-green-600'
-			},
-			{
-				label: 'Empty Categories',
-				value: Math.max(categories.length - used, 0),
-				hint: 'No sub categories yet',
-				icon: ExclamationCircleOutline,
-				tone: 'bg-amber-50 text-amber-600'
-			},
-			{
-				label: 'No Description',
-				value: subcategories.filter((s) => !s.description?.trim()).length,
-				hint: 'Could use a description',
-				icon: CloseCircleOutline,
-				tone: 'bg-red-50 text-red-600'
-			}
-		];
-	});
-
-	const hasActiveFilters = $derived(!!filterCategoryId || !!search.trim());
-
-	const filtered = $derived.by(() => {
-		const q = search.trim().toLowerCase();
-		return subcategories.filter((s) => {
-			if (filterCategoryId && s.categoryId !== filterCategoryId) return false;
-			if (!q) return true;
-			return (
-				s.name.toLowerCase().includes(q) ||
-				(s.description ?? '').toLowerCase().includes(q) ||
-				categoryName(s.categoryId).toLowerCase().includes(q)
-			);
+		const stats = $derived.by(() => {
+			const used = new Set(subcategories.map((s) => s.categoryId)).size;
+			return [
+				{
+					label: 'Total Sub Categories',
+					value: subcategories.length,
+					hint: 'Across all categories',
+					icon: LayersOutline,
+					tone: 'bg-green-50 text-green-600'
+				},
+				{
+					label: 'Categories In Use',
+					value: used,
+					hint: 'Have at least one sub category',
+					icon: CheckCircleOutline,
+					tone: 'bg-green-50 text-green-600'
+				},
+				{
+					label: 'Empty Categories',
+					value: Math.max(categories.length - used, 0),
+					hint: 'No sub categories yet',
+					icon: ExclamationCircleOutline,
+					tone: 'bg-amber-50 text-amber-600'
+				},
+				{
+					label: 'No Description',
+					value: subcategories.filter((s) => !s.description?.trim()).length,
+					hint: 'Could use a description',
+					icon: CloseCircleOutline,
+					tone: 'bg-red-50 text-red-600'
+				}
+			];
 		});
-	});
 
-	const sorted = $derived.by(() => {
-		const dir = sortDir === 'asc' ? 1 : -1;
-		return [...filtered].sort((a, b) => {
-			switch (sortKey) {
-				case 'name':
-					return a.name.localeCompare(b.name) * dir;
-				case 'category':
-					return categoryName(a.categoryId).localeCompare(categoryName(b.categoryId)) * dir;
-				case 'description':
-					return (a.description ?? '').localeCompare(b.description ?? '') * dir;
-				case 'status':
-					return (Number(a.isActive) - Number(b.isActive)) * dir;
-				default:
-					return (new Date(a.createdAt ?? 0).getTime() - new Date(b.createdAt ?? 0).getTime()) * dir;
-			}
+		const hasActiveFilters = $derived(!!filterCategoryId || !!search.trim());
+
+		const filtered = $derived.by(() => {
+			const q = search.trim().toLowerCase();
+			return subcategories.filter((s) => {
+				if (filterCategoryId && s.categoryId !== filterCategoryId) return false;
+				if (!q) return true;
+				return (
+					s.name.toLowerCase().includes(q) ||
+					(s.description ?? '').toLowerCase().includes(q) ||
+					categoryName(s.categoryId).toLowerCase().includes(q)
+				);
+			});
 		});
-	});
 
-	const pageSize = $derived(Number(pageSizeValue));
-	const totalPages = $derived(Math.max(1, Math.ceil(sorted.length / pageSize)));
-	const page = $derived(Math.min(currentPage, totalPages));
-	const paginated = $derived(sorted.slice((page - 1) * pageSize, page * pageSize));
-	const rangeStart = $derived(sorted.length === 0 ? 0 : (page - 1) * pageSize + 1);
-	const rangeEnd = $derived(Math.min(page * pageSize, sorted.length));
+		const sorted = $derived.by(() => {
+			const dir = sortDir === 'asc' ? 1 : -1;
+			return [...filtered].sort((a, b) => {
+				switch (sortKey) {
+					case 'name':
+						return a.name.localeCompare(b.name) * dir;
+					case 'category':
+						return categoryName(a.categoryId).localeCompare(categoryName(b.categoryId)) * dir;
+					case 'description':
+						return (a.description ?? '').localeCompare(b.description ?? '') * dir;
+					case 'status':
+						return (Number(a.isActive) - Number(b.isActive)) * dir;
+					default:
+						return (new Date(a.createdAt ?? 0).getTime() - new Date(b.createdAt ?? 0).getTime()) * dir;
+				}
+			});
+		});
 
-	const pageNumbers = $derived.by(() => {
-		if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i + 1);
-		const pages: (number | '…')[] = [1];
-		const start = Math.max(2, page - 1);
-		const end = Math.min(totalPages - 1, page + 1);
-		if (start > 2) pages.push('…');
-		for (let p = start; p <= end; p++) pages.push(p);
-		if (end < totalPages - 1) pages.push('…');
-		pages.push(totalPages);
-		return pages;
-	});
+		const pageSize = $derived(Number(pageSizeValue));
+		const totalPages = $derived(Math.max(1, Math.ceil(sorted.length / pageSize)));
+		const page = $derived(Math.min(currentPage, totalPages));
+		const paginated = $derived(sorted.slice((page - 1) * pageSize, page * pageSize));
+		const rangeStart = $derived(sorted.length === 0 ? 0 : (page - 1) * pageSize + 1);
+		const rangeEnd = $derived(Math.min(page * pageSize, sorted.length));
 
-	const allSelected = $derived(paginated.length > 0 && paginated.every((s) => selected.includes(s.id)));
+		const pageNumbers = $derived.by(() => {
+			if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i + 1);
+			const pages: (number | '…')[] = [1];
+			const start = Math.max(2, page - 1);
+			const end = Math.min(totalPages - 1, page + 1);
+			if (start > 2) pages.push('…');
+			for (let p = start; p <= end; p++) pages.push(p);
+			if (end < totalPages - 1) pages.push('…');
+			pages.push(totalPages);
+			return pages;
+		});
+
+		const allSelected = $derived(paginated.length > 0 && paginated.every((s) => selected.includes(s.id)));
 	//#endregion
 
 	//#region Helpers
-	function notify(type: Toast['type'], text: string) {
-		toast = { type, text };
-		clearTimeout(toastTimer);
-		toastTimer = setTimeout(() => (toast = null), 3000);
-	}
-
-	function formatDate(value?: string | null) {
-		const d = value ? new Date(value) : null;
-		if (!d || Number.isNaN(d.getTime())) return '—';
-		return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-	}
-
-	function sortBy(key: SortKey) {
-		if (sortKey === key) {
-			sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-		} else {
-			sortKey = key;
-			sortDir = 'asc';
+		function notify(type: Toast['type'], text: string) {
+			toast = { type, text };
+			clearTimeout(toastTimer);
+			toastTimer = setTimeout(() => (toast = null), 3000);
 		}
-	}
 
-	function toggleAll() {
-		selected = allSelected ? [] : paginated.map((s) => s.id);
-	}
-
-	function clearFilters() {
-		filterCategoryId = '';
-		search = '';
-	}
-
-	async function api<T>(url: string, init?: RequestInit): Promise<T> {
-		const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...init });
-		const body = await res.json().catch(() => null);
-		if (!res.ok || !body?.success) {
-			throw new Error(body?.message ?? 'Something went wrong. Please try again.');
+		function formatDate(value?: string | null) {
+			const d = value ? new Date(value) : null;
+			if (!d || Number.isNaN(d.getTime())) return '—';
+			return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 		}
-		return body.data as T;
-	}
+
+		function sortBy(key: SortKey) {
+			if (sortKey === key) {
+				sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+			} else {
+				sortKey = key;
+				sortDir = 'asc';
+			}
+		}
+
+		function toggleAll() {
+			selected = allSelected ? [] : paginated.map((s) => s.id);
+		}
+
+		function clearFilters() {
+			filterCategoryId = '';
+			search = '';
+		}
+
+		async function api<T>(url: string, init?: RequestInit): Promise<T> {
+			const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...init });
+			const body = await res.json().catch(() => null);
+			if (!res.ok || !body?.success) {
+				throw new Error(body?.message ?? 'Something went wrong. Please try again.');
+			}
+			return body.data as T;
+		}
 	//#endregion
 
 	//#region Panel
-	function openAdd() {
-		editing = null;
-		form = { ...emptyForm };
-		formError = '';
-		panel = 'add';
-	}
+		function openAdd() {
+			editing = null;
+			form = { ...emptyForm };
+			formError = '';
+			panel = 'add';
+		}
 
-	function openEdit(s: Subcategory) {
-		editing = s;
-		form = {
-			categoryId: s.categoryId,
-			name: s.name,
-			description: s.description ?? '',
-			isActive: s.isActive
-		};
-		formError = '';
-		panel = 'edit';
-	}
+		function openEdit(s: Subcategory) {
+			editing = s;
+			form = {
+				categoryId: s.categoryId,
+				name: s.name,
+				description: s.description ?? '',
+				isActive: s.isActive
+			};
+			formError = '';
+			panel = 'edit';
+		}
 
-	function closePanel() {
-		if (busy) return;
-		panel = null;
-		editing = null;
-		formError = '';
-	}
+		function closePanel() {
+			if (busy) return;
+			panel = null;
+			editing = null;
+			formError = '';
+		}
 	//#endregion
 
 	//#region Actions
-	async function submit(e: SubmitEvent) {
-		e.preventDefault();
+		async function submit(e: SubmitEvent) {
+			e.preventDefault();
 
-		formError =
-			panel === 'add' && !form.categoryId
-				? 'Choose a category.'
-				: !form.name.trim()
-					? 'Enter a subcategory name.'
-					: '';
-		if (formError) return;
+			formError =
+				panel === 'add' && !form.categoryId
+					? 'Choose a category.'
+					: !form.name.trim()
+						? 'Enter a subcategory name.'
+						: '';
+			if (formError) return;
 
-		busy = true;
-		try {
-			if (editing) {
-				const updated = await api<Subcategory>(`${API}/${editing.id}`, {
-					method: 'PATCH',
-					body: JSON.stringify({
-						name: form.name,
-						description: form.description,
-						isActive: form.isActive
-					})
-				});
-				subcategories = subcategories.map((s) => (s.id === updated.id ? { ...s, ...updated } : s));
-				panel = null;
-				editing = null;
-				notify('success', 'Changes saved.');
-			} else {
-				const created = await api<Subcategory>(API, { method: 'POST', body: JSON.stringify(form) });
-				subcategories = [created, ...subcategories];
-				// keep the category selected so several can be added in a row
-				form.name = '';
-				form.description = '';
-				notify('success', 'Subcategory added.');
+			busy = true;
+			try {
+				if (editing) {
+					const updated = await api<Subcategory>(`${API}/${editing.id}`, {
+						method: 'PATCH',
+						body: JSON.stringify({
+							name: form.name,
+							description: form.description,
+							isActive: form.isActive
+						})
+					});
+					subcategories = subcategories.map((s) => (s.id === updated.id ? { ...s, ...updated } : s));
+					panel = null;
+					editing = null;
+					notify('success', 'Changes saved.');
+				} else {
+					const created = await api<Subcategory>(API, { method: 'POST', body: JSON.stringify(form) });
+					subcategories = [created, ...subcategories];
+					// keep the category selected so several can be added in a row
+					form.name = '';
+					form.description = '';
+					notify('success', 'Subcategory added.');
+				}
+			} catch (err) {
+				formError = err instanceof Error ? err.message : 'Could not save sub category.';
+			} finally {
+				busy = false;
 			}
-		} catch (err) {
-			formError = err instanceof Error ? err.message : 'Could not save sub category.';
-		} finally {
-			busy = false;
 		}
-	}
 
-	async function toggleActive(s: Subcategory) {
-		if (togglingId === s.id) return;
+		async function toggleActive(s: Subcategory) {
+			if (togglingId === s.id) return;
 
-		const next = !s.isActive;
-		const setStatus = (isActive: boolean) =>
-			(subcategories = subcategories.map((item) => (item.id === s.id ? { ...item, isActive } : item)));
+			const next = !s.isActive;
+			const setStatus = (isActive: boolean) =>
+				(subcategories = subcategories.map((item) => (item.id === s.id ? { ...item, isActive } : item)));
 
-		togglingId = s.id;
-		setStatus(next); // optimistic
+			togglingId = s.id;
+			setStatus(next); // optimistic
 
-		try {
-			await api<Subcategory>(`${API}/${s.id}`, {
-				method: 'PATCH',
-				body: JSON.stringify({ isActive: next })
-			});
-			notify('success', next ? 'Sub category activated.' : 'Sub category deactivated.');
-		} catch (err) {
-			setStatus(!next); // roll back
-			notify('error', err instanceof Error ? err.message : 'Could not update status.');
-		} finally {
-			togglingId = null;
+			try {
+				await api<Subcategory>(`${API}/${s.id}`, {
+					method: 'PATCH',
+					body: JSON.stringify({ isActive: next })
+				});
+				notify('success', next ? 'Sub category activated.' : 'Sub category deactivated.');
+			} catch (err) {
+				setStatus(!next); // roll back
+				notify('error', err instanceof Error ? err.message : 'Could not update status.');
+			} finally {
+				togglingId = null;
+			}
 		}
-	}
 
-	async function remove(id: string) {
-		if (deletingId) return;
+		async function remove(id: string) {
+			if (deletingId) return;
 
-		deletingId = id;
-		try {
-			await api(`${API}/${id}`, { method: 'DELETE' });
-			subcategories = subcategories.filter((s) => s.id !== id);
-			selected = selected.filter((x) => x !== id);
-			if (editing?.id === id) closePanel();
-			notify('success', 'Subcategory deleted.');
-		} catch (err) {
-			notify('error', err instanceof Error ? err.message : 'Could not delete subcategory.');
-		} finally {
-			deletingId = null;
-			confirmingId = null;
+			deletingId = id;
+			try {
+				await api(`${API}/${id}`, { method: 'DELETE' });
+				subcategories = subcategories.filter((s) => s.id !== id);
+				selected = selected.filter((x) => x !== id);
+				if (editing?.id === id) closePanel();
+				notify('success', 'Subcategory deleted.');
+			} catch (err) {
+				notify('error', err instanceof Error ? err.message : 'Could not delete subcategory.');
+			} finally {
+				deletingId = null;
+				confirmingId = null;
+			}
 		}
-	}
 	//#endregion
 
-	// back to page 1 whenever the list changes shape
 	$effect(() => {
 		[search, filterCategoryId, pageSizeValue];
 		currentPage = 1;
