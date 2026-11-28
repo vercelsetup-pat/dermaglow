@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { Category, Subcategory, Product } from '#lib/types.ts';
-	import { PlusOutline, PenOutline, TrashBinOutline, CloseOutline } from "flowbite-svelte-icons";
-	import { Spinner, Toggle, Button, ButtonToggle } from "flowbite-svelte";
+	import { PlusOutline, PenOutline, TrashBinOutline,ShoppingBagOutline,CheckCircleOutline,CartOutline ,FolderOutline, CloseOutline } from "flowbite-svelte-icons";
+	import { Spinner, Toggle, Button, Input } from "flowbite-svelte";
 	
 	type Id = string;
 	const API = '/api/categories';
@@ -87,7 +87,6 @@
 			(c) => c.name.toLowerCase().includes(q) || (c.description ?? '').toLowerCase().includes(q)
 		);
 	});
-
 	const selected = $derived(categories.find((c) => c.id === selectedId) ?? null);
 	const selectedActive = $derived(selected ? selected.isActive !== false : false);
 	const selectedSub = $derived(subs.find((s) => s.id === filter) ?? null);
@@ -611,12 +610,55 @@
 			loading = false;
 		}
 	});
-	
+	const live = $derived(!!selected && !detailsLoading && !detailsError);
+	const subsOf = (c: Category) => (live && c.id === selectedId ? subs.length : (c.subCount ?? 0));
+	const productsOf = (c: Category) => (live && c.id === selectedId ? prods.length : (c.productCount ?? 0));
+	const stats = $derived.by(() => {
+		const active = categories.filter((c) => c.isActive !== false).length;
+		return [
+			{
+				label: 'Total Categories',
+				value: categories.length,
+				hint: 'All categories in your store',
+				icon: FolderOutline,
+				tone: 'bg-sky-50 text-sky-600'
+			},
+			{
+				label: 'Total Products',
+				value: categories.reduce((n, c) => n + productsOf(c), 0),
+				hint: 'Across all categories',
+				icon: ShoppingBagOutline,
+				tone: 'bg-sky-50 text-sky-700'
+			},
+			{
+				label: 'With Products',
+				value: categories.filter((c) => productsOf(c) > 0).length,
+				hint: 'Categories that have products',
+				icon: CartOutline,
+				tone: 'bg-red-50 text-red-500'
+			},
+			{
+				label: 'Active Categories',
+				value: `${categories.length ? Math.round((active / categories.length) * 100) : 0}%`,
+				hint: 'Visible in the store',
+				icon: CheckCircleOutline,
+				tone: 'bg-green-50 text-green-600'
+			}
+		];
+	});
 	const iconBtn =
 		'rounded-md p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
 </script>
 
 <svelte:window onkeydown={(e) => { if (e.key === 'Escape') { closeAdd(); closeNewCategory(); closeEdit(); closeEditSub(); closeEditProd();}}}/>
+
+<div class="page-content space-y-4">
+	
+
+	<div>
+
+	</div>
+</div>
 
 <!-- Product rows -->
 {#snippet productList(items: Product[])}
@@ -686,287 +728,298 @@
 	</ul>
 {/snippet}
 
-<!-- ================= PAGE ================= -->
-<div class="overflow-hidden rounded-xl border border-gray-200 bg-white lg:grid lg:grid-cols-[19rem_minmax(0,1fr)]">
-	<!-- ============ LEFT SIDE ============ -->
-	<aside class="border-b border-gray-200 bg-gray-50/70 p-4 lg:border-b-0 lg:border-r">
-		<div class="flex items-center justify-between gap-2 px-1">
+<div class="page-content space-y-4">
+	<!--Header-->
+	<div class="header-page">
+		<div class="flex items-center gap-3">
+			<div><FolderOutline class="h-9 w-9" color="#0278BD" /></div>
 			<div>
-				<h2 class="text-sm font-semibold text-gray-900">Categories</h2>
-				<p class="text-xs text-gray-500">
-					{categories.length} total · {categories.filter((c) => c.isActive !== false).length} visible
-				</p>
+				<h1 class="heading-1">Categories</h1>
+				<p class="heading-3">Manage your categories and their related products</p>
 			</div>
-			<Button type="button" onclick={openNewCategory} color="light">
-				<PlusOutline class="shrink-0 h-4 w-4" />
-				New
-			</Button>
 		</div>
+	</div>
 
-		<div class="relative mt-4">
-			<input class="input-field pl-20" type="search" placeholder="Search categories" aria-label="Search categories" bind:value={search}/>
-		</div>
-
-		<div class="mt-3 max-h-[28rem] space-y-1 overflow-y-auto lg:max-h-none">
-			{#if loading}
-				{#each [1, 2, 3, 4] as n (n)}
-					<div class="h-14 animate-pulse rounded-lg bg-gray-100"></div>
-				{/each}
-			{:else if filtered.length === 0}
-				<p class="rounded-lg border border-dashed border-gray-300 px-3 py-8 text-center text-sm text-gray-500">
-					{categories.length === 0 ? 'No categories yet. Create your first one.' : `No categories match “${search}”.`}
-				</p>
-			{:else}
-				{#each filtered as c (c.id)}
-					{@const active = c.isActive !== false}
-					<button
-						type="button"
-						onclick={() => selectCategory(c)}
-						aria-current={selectedId === c.id}
-						class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500
-							{selectedId === c.id ? 'bg-[var(--color-light-sec)] shadow-sm ring-1 ring-gray-200' : 'hover:bg-gray-100'}"
-					>
-						<span class="size-2 shrink-0 rounded-full {active ? 'bg-emerald-500' : 'bg-gray-300'}" aria-hidden="true"></span>
-						<span class="min-w-0 flex-1">
-							<span class="block truncate text-sm {selectedId === c.id ? 'font-semibold' : 'font-medium'} {active ? 'text-gray-900' : 'text-gray-500'}">
-								{c.name}
-							</span>
-							<span class="block truncate text-xs text-gray-500">
-								{#if c.subCount != null && c.productCount != null}
-									{c.subCount} sub · {c.productCount} products
-								{:else if !active}
-									Hidden from store
-								{:else}
-									{c.description || 'No description'}
-								{/if}
-							</span>
-						</span>
-					</button>
-				{/each}
-			{/if}
-		</div>
-	</aside>
-
-	<!-- ============ RIGHT SIDE ============ -->
-	<section bind:this={panelEl} class="min-w-0 p-5 sm:p-6">
-		{#if loading}
-			<div class="space-y-4">
-				<div class="h-6 w-48 animate-pulse rounded bg-gray-100"></div>
-				<div class="grid gap-3 sm:grid-cols-3">
-					{#each [1, 2, 3] as n (n)}
-						<div class="h-16 animate-pulse rounded-lg bg-gray-100"></div>
-					{/each}
-				</div>
-				<div class="h-48 animate-pulse rounded-lg bg-gray-100"></div>
-			</div>
-		{:else if !selected}
-			<div class="grid min-h-72 place-items-center text-center">
+	<!--Card-->
+	<div class="card">
+		{#each stats as s, i (s.label)}
+			{@const Icon = s.icon}
+			<div
+				class="flex items-center justify-between border-b border-gray-100 p-5 transition last:border-b-0 hover:bg-gray-50/50 xl:border-b-0
+					{i % 2 === 0 ? 'sm:border-r' : ''} {i < 3 ? 'xl:border-r' : ''}"
+			>
 				<div>
-					<p class="text-base font-semibold text-gray-900">Select a category</p>
-					<p class="mt-1 text-sm text-gray-500">Pick one from the list to manage its subcategories and products.</p>
+					<p class="text-xs font-medium text-gray-500">{s.label}</p>
+					<p class="mt-2 text-2xl font-semibold tracking-tight text-gray-900">{s.value.toLocaleString()}</p>
+					<p class="mt-1.5 text-xs text-gray-400">{s.hint}</p>
+				</div>
+				<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {s.tone}">
+					<Icon class="h-6 w-6" />
 				</div>
 			</div>
-		{:else}
-			<!-- header -->
-			<div class="flex flex-wrap items-start justify-between gap-4">
-				<div class="min-w-0">
-					<p class="text-xs text-gray-400">Categories / <span class="text-gray-500">{selected.name}</span></p>
-					<div class="mt-1 flex flex-wrap items-center gap-2.5">
-						<h2 class="truncate text-xl font-semibold text-gray-900">{selected.name}</h2>
-						<span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium {selectedActive ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}">
-							<span class="size-1.5 rounded-full {selectedActive ? 'bg-emerald-500' : 'bg-gray-400'}"></span>
-							{selectedActive ? 'Active' : 'Hidden'}
-						</span>
-					</div>
-					<p class="mt-1 max-w-xl text-sm text-gray-500">{selected.description || 'No description yet.'}</p>
+		{/each}
+	</div>
+	
+	<div class="overflow-hidden rounded-xl border border-gray-200 bg-white lg:grid lg:grid-cols-[19rem_minmax(0,1fr)]">
+		<!--Left side-->
+		<aside class="border-b border-gray-200 bg-gray-50/70 p-4 lg:border-b-0 lg:border-r">
+			<div class="flex items-center justify-between gap-2 px-1">
+				<div>
+					<h2 class="text-sm font-semibold text-gray-900">Categories</h2>
+					<p class="text-xs text-gray-500">
+						{categories.length} total · {categories.filter((c) => c.isActive !== false).length} visible
+					</p>
 				</div>
-
-				<div class="flex items-center gap-1.5">
-					<Toggle	color="green" checked={selectedActive} disabled={togglingId === selected.id} onchange={() => toggleActive(selected)} aria-label="{selectedActive ? 'Hide' : 'Show'} {selected.name} in the store"
-						title={selectedActive ? 'Visible in store' : 'Hidden from store'}
-						class="mr-2"
-					/>
-						
-					{#if confirmingId === selected.id}
-						<span class="text-xs text-gray-500">Delete this category?</span>
-						<Button
-							type="button"
-							disabled={deletingId === selected.id}
-							onclick={() => removeCategory(selected.id)}
-							color="red"
-							class="rounded-md px-2.5 py-1 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-60"
-						>
-							{deletingId === selected.id ? 'Deleting…' : 'Delete'}
-						</Button>
-						<Button
-							type="button"
-							onclick={() => (confirmingId = null)}
-							color="light"
-							class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600"
-						>
-							Cancel
-						</Button>
-					{:else}
-						<button type="button" onclick={() => openEdit(selected)} aria-label="Edit category" title="Edit category" class={iconBtn}>
-							<PenOutline class="shrink-0 h-4 w-4" />
-						</button>
-						<button
-							type="button"
-							onclick={() => (confirmingId = selected.id)}
-							aria-label="Delete category"
-							title="Delete category"
-							class="{iconBtn} hover:bg-red-50 hover:text-red-600"
-						>
-							<TrashBinOutline class="shrink-0 h-4 w-4" />
-						</button>
-					{/if}
-				</div>
+				<Button type="button" onclick={openNewCategory} color="light">
+					<PlusOutline class="shrink-0 h-4 w-4" />
+					New
+				</Button>
 			</div>
 
-			{#if detailsLoading}
-				<div class="mt-6 grid gap-3 sm:grid-cols-3">
-					{#each [1, 2, 3] as n (n)}
-						<div class="h-16 animate-pulse rounded-lg bg-gray-100"></div>
-					{/each}
-				</div>
-				<div class="mt-6 space-y-2">
-					{#each [1, 2, 3] as n (n)}
+			<div class="relative mt-4">
+				<Input type="search" placeholder="Search categories" aria-label="Search categories" bind:value={search}/>
+			</div>
+
+			<div class="mt-3 max-h-[28rem] space-y-1 overflow-y-auto lg:max-h-none">
+				{#if loading}
+					{#each [1, 2, 3, 4] as n (n)}
 						<div class="h-14 animate-pulse rounded-lg bg-gray-100"></div>
 					{/each}
-				</div>
-			{:else if detailsError}
-				<p class="mt-6 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{detailsError}</p>
-			{:else}
-				<!--Card Titles -->
-				<div class="mt-6 grid gap-3 sm:grid-cols-3">
-					<div class="rounded-lg bg-gray-50 px-4 py-3">
-						<p class="text-xs text-gray-500">Subcategories</p>
-						<p class="mt-0.5 text-xl font-semibold text-gray-900">{subs.length}</p>
-					</div>
-					<div class="rounded-lg bg-gray-50 px-4 py-3">
-						<p class="text-xs text-gray-500">Products</p>
-						<p class="mt-0.5 text-xl font-semibold text-gray-900">{prods.length}</p>
-					</div>
-					<div class="rounded-lg bg-gray-50 px-4 py-3">
-						<p class="text-xs text-gray-500">Visible in store</p>
-						<p class="mt-0.5 text-xl font-semibold {selectedActive ? 'text-emerald-700' : 'text-gray-500'}">
-							{selectedActive ? 'Yes' : 'No'}
-						</p>
-					</div>
-				</div>
-
-				<!-- toolbar: filter chips + add buttons -->
-				<div class="mt-7 flex flex-wrap items-center justify-between gap-3">
-					<div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter products by subcategory">
+				{:else if filtered.length === 0}
+					<p class="rounded-lg border border-dashed border-gray-300 px-3 py-8 text-center text-sm text-gray-500">
+						{categories.length === 0 ? 'No categories yet. Create your first one.' : `No categories match “${search}”.`}
+					</p>
+				{:else}
+					{#each filtered as c (c.id)}
+						{@const active = c.isActive !== false}
 						<button
 							type="button"
-							aria-pressed={filter === 'all'}
-							onclick={() => (filter = 'all')}
-							class="rounded-full border px-3 py-1 text-sm transition {filter === 'all' ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}"
+							onclick={() => selectCategory(c)}
+							aria-current={selectedId === c.id}
+							class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500
+								{selectedId === c.id ? 'bg-[var(--color-light-sec)] shadow-sm ring-1 ring-gray-200' : 'hover:bg-gray-100'}"
 						>
-							All <span class="{filter === 'all' ? 'text-white/70' : 'text-gray-400'}">{prods.length}</span>
+							<span class="size-2 shrink-0 rounded-full {active ? 'bg-emerald-500' : 'bg-gray-300'}" aria-hidden="true"></span>
+							<span class="min-w-0 flex-1">
+								<span class="block truncate text-sm {selectedId === c.id ? 'font-semibold' : 'font-medium'} {active ? 'text-gray-900' : 'text-gray-500'}">
+									{c.name}
+								</span>
+								<span class="block truncate text-xs text-gray-500">
+									{#if c.subCount != null && c.productCount != null}
+										{c.subCount} sub · {c.productCount} products
+									{:else if !active}
+										Hidden from store
+									{:else}
+										{c.description || 'No description'}
+									{/if}
+								</span>
+							</span>
 						</button>
-						{#each subs as s (s.id)}
-							<button
-								type="button"
-								aria-pressed={filter === s.id}
-								onclick={() => (filter = filter === s.id ? 'all' : s.id)}
-								class="rounded-full border px-3 py-1 text-sm transition {filter === s.id ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}"
-							>
-								{s.name}
-								<span class="{filter === s.id ? 'text-white/70' : 'text-gray-400'}">{countSubProducts(s.id)}</span>
-							</button>
+					{/each}
+				{/if}
+			</div>
+		</aside>
+
+		<!-- ============ RIGHT SIDE ============ -->
+		<section bind:this={panelEl} class="min-w-0 p-5 sm:p-6">
+			{#if loading}
+				<div class="space-y-4">
+					<div class="h-6 w-48 animate-pulse rounded bg-gray-100"></div>
+					<div class="grid gap-3 sm:grid-cols-3">
+						{#each [1, 2, 3] as n (n)}
+							<div class="h-16 animate-pulse rounded-lg bg-gray-100"></div>
 						{/each}
-						{#if subs.length > 0 && directProducts.length > 0}
+					</div>
+					<div class="h-48 animate-pulse rounded-lg bg-gray-100"></div>
+				</div>
+			{:else if !selected}
+				<div class="grid min-h-72 place-items-center text-center">
+					<div>
+						<p class="text-base font-semibold text-gray-900">Select a category</p>
+						<p class="mt-1 text-sm text-gray-500">Pick one from the list to manage its subcategories and products.</p>
+					</div>
+				</div>
+			{:else}
+				<!-- header -->
+				<div class="flex flex-wrap items-start justify-between gap-4">
+					<div class="min-w-0">
+						<p class="text-xs text-gray-400">Categories / <span class="text-gray-500">{selected.name}</span></p>
+						<div class="mt-1 flex flex-wrap items-center gap-2.5">
+							<h2 class="truncate text-xl font-semibold text-gray-900">{selected.name}</h2>
+							<span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium {selectedActive ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}">
+								<span class="size-1.5 rounded-full {selectedActive ? 'bg-emerald-500' : 'bg-gray-400'}"></span>
+								{selectedActive ? 'Active' : 'Hidden'}
+							</span>
+						</div>
+						<p class="mt-1 max-w-xl text-sm text-gray-500">{selected.description || 'No description yet.'}</p>
+					</div>
+
+					<div class="flex items-center gap-1.5">
+						<Toggle	color="green" checked={selectedActive} disabled={togglingId === selected.id} onchange={() => toggleActive(selected)} aria-label="{selectedActive ? 'Hide' : 'Show'} {selected.name} in the store"
+							title={selectedActive ? 'Visible in store' : 'Hidden from store'}
+							class="mr-2"
+						/>
+							
+						{#if confirmingId === selected.id}
+							<span class="text-xs text-gray-500">Delete this category?</span>
+							<Button
+								type="button"
+								disabled={deletingId === selected.id}
+								onclick={() => removeCategory(selected.id)}
+								color="red"
+								class="rounded-md px-2.5 py-1 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-60"
+							>
+								{deletingId === selected.id ? 'Deleting…' : 'Delete'}
+							</Button>
+							<Button
+								type="button"
+								onclick={() => (confirmingId = null)}
+								color="light"
+								class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600"
+							>
+								Cancel
+							</Button>
+						{:else}
+							<button type="button" onclick={() => openEdit(selected)} aria-label="Edit category" title="Edit category" class={iconBtn}>
+								<PenOutline class="shrink-0 h-4 w-4" />
+							</button>
 							<button
 								type="button"
-								aria-pressed={filter === NONE}
-								onclick={() => (filter = filter === NONE ? 'all' : NONE)}
-								class="rounded-full border border-dashed px-3 py-1 text-sm transition {filter === NONE ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 text-gray-500 hover:bg-gray-50'}"
+								onclick={() => (confirmingId = selected.id)}
+								aria-label="Delete category"
+								title="Delete category"
+								class="{iconBtn} hover:bg-red-50 hover:text-red-600"
 							>
-								No subcategory <span class="{filter === NONE ? 'text-white/70' : 'text-gray-400'}">{directProducts.length}</span>
+								<TrashBinOutline class="shrink-0 h-4 w-4" />
 							</button>
 						{/if}
 					</div>
-
-					<div class="flex items-center gap-2">
-						<Button type="button" onclick={() => openAdd('sub')} color="light">
-							<PlusOutline class="shrink-0 h-4 w-4" />
-							Subcategory
-						</Button>
-						<Button type="button" onclick={() => openAdd('product')} class="btn-primary">
-							<PlusOutline class="shrink-0 h-4 w-4" />
-							Product
-						</Button>
-					</div>
 				</div>
 
-				<!-- selected subcategory info -->
-				{#if selectedSub}
-					<div class="mt-4 flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-4 py-3">
-						<div class="min-w-0">
-							<p class="truncate text-sm font-medium text-gray-900">{selectedSub.name}</p>
-							<p class="truncate text-xs text-gray-500">{selectedSub.description || 'No description'}</p>
-						</div>
-						<div class="flex shrink-0 items-center gap-1">
-							{#if confirmingSubId === selectedSub.id}
-								<span class="text-xs text-gray-500">Delete subcategory?</span>
+				{#if detailsLoading}
+					<div class="mt-6 space-y-2">
+						{#each [1, 2, 3] as n (n)}
+							<div class="h-14 animate-pulse rounded-lg bg-gray-100"></div>
+						{/each}
+					</div>
+				{:else if detailsError}
+					<p class="mt-6 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{detailsError}</p>
+				{:else}
+					
+					
+
+					<!-- toolbar: filter chips + add buttons -->
+					<div class="mt-7 flex flex-wrap items-center justify-between gap-3">
+						<div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter products by subcategory">
+							<button
+								type="button"
+								aria-pressed={filter === 'all'}
+								onclick={() => (filter = 'all')}
+								class="rounded-full border px-3 py-1 text-sm transition {filter === 'all' ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}"
+							>
+								All <span class="{filter === 'all' ? 'text-white/70' : 'text-gray-400'}">{prods.length}</span>
+							</button>
+							{#each subs as s (s.id)}
 								<button
 									type="button"
-									disabled={deletingSubId === selectedSub.id}
-									onclick={() => removeSub(selectedSub.id)}
-									class="rounded-md bg-red-600 px-2 py-1 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-60"
+									aria-pressed={filter === s.id}
+									onclick={() => (filter = filter === s.id ? 'all' : s.id)}
+									class="rounded-full border px-3 py-1 text-sm transition {filter === s.id ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}"
 								>
-									{deletingSubId === selectedSub.id ? '…' : 'Delete'}
+									{s.name}
+									<span class="{filter === s.id ? 'text-white/70' : 'text-gray-400'}">{countSubProducts(s.id)}</span>
 								</button>
+							{/each}
+							{#if subs.length > 0 && directProducts.length > 0}
 								<button
 									type="button"
-									onclick={() => (confirmingSubId = null)}
-									class="rounded-md px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-100"
+									aria-pressed={filter === NONE}
+									onclick={() => (filter = filter === NONE ? 'all' : NONE)}
+									class="rounded-full border border-dashed px-3 py-1 text-sm transition {filter === NONE ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 text-gray-500 hover:bg-gray-50'}"
 								>
-									No
-								</button>
-							{:else}
-								<button type="button" onclick={() => openEditSub(selectedSub)} aria-label="Edit subcategory" class={iconBtn}>
-									<PenOutline class="shrink-0 h-4 w-4" />
-								</button>
-								<button
-									type="button"
-									onclick={() => (confirmingSubId = selectedSub.id)}
-									aria-label="Delete subcategory"
-									class="{iconBtn} hover:bg-red-50 hover:text-red-600"
-								>
-									<TrashBinOutline class="shrink-0 h-4 w-4" />
+									No subcategory <span class="{filter === NONE ? 'text-white/70' : 'text-gray-400'}">{directProducts.length}</span>
 								</button>
 							{/if}
 						</div>
-					</div>
-				{/if}
 
-				<!-- products -->
-				<div class="mt-4">
-					{#if visibleProducts.length === 0}
-						<div class="rounded-lg border border-dashed border-gray-300 px-4 py-12 text-center">
-							<p class="text-sm font-medium text-gray-900">
-								{prods.length === 0 ? 'No products yet' : 'No products in this view'}
-							</p>
-							<p class="mt-1 text-sm text-gray-500">
-								Add an existing product or create a new one for {selected.name}.
-							</p>
-							<Button type="button" onclick={() => openAdd('product')} class="btn-secondary mt-4">
+						<div class="flex items-center gap-2">
+							<Button type="button" onclick={() => openAdd('sub')} color="light">
 								<PlusOutline class="shrink-0 h-4 w-4" />
-								Add product
+								Subcategory
+							</Button>
+							<Button type="button" onclick={() => openAdd('product')} class="btn-primary">
+								<PlusOutline class="shrink-0 h-4 w-4" />
+								Product
 							</Button>
 						</div>
-					{:else}
-						{@render productList(visibleProducts)}
-					{/if}
-				</div>
-			{/if}
-		{/if}
-	</section>
-</div>
+					</div>
 
+					<!-- selected subcategory info -->
+					{#if selectedSub}
+						<div class="mt-4 flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-4 py-3">
+							<div class="min-w-0">
+								<p class="truncate text-sm font-medium text-gray-900">{selectedSub.name}</p>
+								<p class="truncate text-xs text-gray-500">{selectedSub.description || 'No description'}</p>
+							</div>
+							<div class="flex shrink-0 items-center gap-1">
+								{#if confirmingSubId === selectedSub.id}
+									<span class="text-xs text-gray-500">Delete subcategory?</span>
+									<button
+										type="button"
+										disabled={deletingSubId === selectedSub.id}
+										onclick={() => removeSub(selectedSub.id)}
+										class="rounded-md bg-red-600 px-2 py-1 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-60"
+									>
+										{deletingSubId === selectedSub.id ? '…' : 'Delete'}
+									</button>
+									<button
+										type="button"
+										onclick={() => (confirmingSubId = null)}
+										class="rounded-md px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-100"
+									>
+										No
+									</button>
+								{:else}
+									<button type="button" onclick={() => openEditSub(selectedSub)} aria-label="Edit subcategory" class={iconBtn}>
+										<PenOutline class="shrink-0 h-4 w-4" />
+									</button>
+									<button
+										type="button"
+										onclick={() => (confirmingSubId = selectedSub.id)}
+										aria-label="Delete subcategory"
+										class="{iconBtn} hover:bg-red-50 hover:text-red-600"
+									>
+										<TrashBinOutline class="shrink-0 h-4 w-4" />
+									</button>
+								{/if}
+							</div>
+						</div>
+					{/if}
+
+					<!-- products -->
+					<div class="mt-4">
+						{#if visibleProducts.length === 0}
+							<div class="rounded-lg border border-dashed border-gray-300 px-4 py-12 text-center">
+								<p class="text-sm font-medium text-gray-900">
+									{prods.length === 0 ? 'No products yet' : 'No products in this view'}
+								</p>
+								<p class="mt-1 text-sm text-gray-500">
+									Add an existing product or create a new one for {selected.name}.
+								</p>
+								<Button type="button" onclick={() => openAdd('product')} class="btn-secondary mt-4">
+									<PlusOutline class="shrink-0 h-4 w-4" />
+									Add product
+								</Button>
+							</div>
+						{:else}
+							{@render productList(visibleProducts)}
+						{/if}
+					</div>
+				{/if}
+			{/if}
+		</section>
+	</div>
+</div>
 <!-- ================= New category modal ================= -->
 {#if newCatOpen}
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
