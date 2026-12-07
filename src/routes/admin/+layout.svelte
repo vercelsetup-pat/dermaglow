@@ -2,7 +2,7 @@
     import Sidebar from '#lib/components/admin/Sidebar.svelte';
     import { page } from '$app/state';
     import type { Snippet } from 'svelte';
-
+    import "../../layout.css"
     let { children }: { children: Snippet } = $props();
 
     let pageTitle = $derived(
