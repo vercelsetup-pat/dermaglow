@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Navbar from '#lib/components/website/Navbar.svelte';
 	import Footer from '#lib/components/website/Footer.svelte';
-
+	
 	let { children } = $props();
 </script>
 

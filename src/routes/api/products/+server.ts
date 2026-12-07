@@ -2,8 +2,8 @@ import type { RequestHandler } from './$types';
 import { and, asc, eq } from 'drizzle-orm';
 import { db } from '#lib/db/index.ts';
 import { products } from '#lib/db/schema.ts';
+import { put, del } from '@vercel/blob';
 import { asObject, cleanText, isUuid, parsePrice, parseQuantity, parseImageUrl, pgCode, parseBoolean } from '#lib/validate.ts';
-import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { UPLOAD_DIR, MAX_IMAGE_SIZE, IMAGE_TYPES } from '#lib/uploads.ts';
@@ -48,7 +48,8 @@ export const GET: RequestHandler = async ({ url }) => {
 };
 
 export const POST: RequestHandler = async ({ request }) => {
-	let savedFilePath: string | null = null;
+	// URL of an image uploaded to Blob storage during this request (deleted again if the insert fails)
+	let uploadedUrl: string | null = null;
 
 	try {
 		let payload: Payload | null = null;
@@ -156,17 +157,18 @@ export const POST: RequestHandler = async ({ request }) => {
 			}
 			if (imageFile.size > MAX_IMAGE_SIZE) {
 				return Response.json(
-					{ success: false, message: 'Image size must not exceed 5 MB.' },
+					{ success: false, message: 'Image is too large.' },
 					{ status: 400 }
 				);
 			}
 
-			await mkdir(UPLOAD_DIR, { recursive: true });
-			const filename = `${randomUUID()}${ext}`;
-			const fullPath = path.join(UPLOAD_DIR, filename);
-			await writeFile(fullPath, Buffer.from(await imageFile.arrayBuffer()));
-			savedFilePath = fullPath;
-			imageUrl = `/uploads/${filename}`;
+			// Upload to Blob storage; only the returned public URL is saved in Neon
+			const blob = await put(`products/${randomUUID()}${ext}`, imageFile, {
+				access: 'public',
+				contentType: imageFile.type
+			});
+			uploadedUrl = blob.url;
+			imageUrl = blob.url;
 		}
 
 		const [created] = await db
@@ -188,7 +190,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			{ status: 201 }
 		);
 	} catch (error) {
-		if (savedFilePath) await unlink(savedFilePath).catch(() => {});
+		if (uploadedUrl) await del(uploadedUrl).catch(() => {});
 
 		const code = pgCode(error);
 		if (code === '23503') {
