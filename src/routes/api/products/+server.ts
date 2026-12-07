@@ -165,7 +165,8 @@ export const POST: RequestHandler = async ({ request }) => {
 			// Upload to Blob storage; only the returned public URL is saved in Neon
 			const blob = await put(`products/${randomUUID()}${ext}`, imageFile, {
 				access: 'public',
-				contentType: imageFile.type
+				contentType: imageFile.type,
+				storeId: process.env.BLOB_STORE_ID
 			});
 			uploadedUrl = blob.url;
 			imageUrl = blob.url;
