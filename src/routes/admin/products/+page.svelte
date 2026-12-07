@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { Category, Subcategory, Product } from '#lib/types.ts';
+	import type { Category, Subcategory, Product } from '../../../lib/types';
 	import {
 		PlusOutline,
 		TrashBinOutline,
