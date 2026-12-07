@@ -205,7 +205,12 @@ export const POST: RequestHandler = async ({ request }) => {
 				{ status: 400 }
 			);
 		}
-		console.error('POST products error:', error);
-		return Response.json({ success: false, message: 'Failed to create product.' }, { status: 500 });
+		return Response.json(
+	{
+		success: false,
+		message: `Failed to create product: ${error instanceof Error ? error.message : String(error)}`
+	},
+	{ status: 500 }
+);
 	}
 };
