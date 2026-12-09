@@ -2,14 +2,60 @@
 <script lang="ts">
     import Image1 from '#lib/assets/image 16.png';
     import Image2 from '#lib/assets/image20.png';
-     import Image3 from '#lib/assets/header.png';
+    import Product1  from "#lib/assets/product1.png"
+    import Product2 from "#lib/assets/product2.png";
+    import Product4  from "#lib/assets/product4.png"
+    import Product3 from "#lib/assets/product3.png"
+    import Image3 from '#lib/assets/header.png';
     import {AwardOutline } from "flowbite-svelte-icons"
     import { Carousel } from "flowbite-svelte";
-    
+    import { fly } from 'svelte/transition';
+
+    let activeIndex = $state(0);
+    let direction = $state(1);
     const images = [
         { src: Image1, title: "Image 1" },
         { src: Image3, title: "Image 2" }
     ];
+
+    const products = [
+        {
+            id: 1,
+            name: "Botilium Fourth",
+            category: "Professional Aesthetic Device",
+            price: 120,
+            image: Product1
+        },
+        {
+            id: 2,
+            name: "Botilium Fourth",
+            category: "Professional Aesthetic Device",
+            price: 120,
+            image: Product2
+        },
+        {
+            id: 3,
+            name: "Botilium Fourth",
+            category: "Professional Aesthetic Device",
+            price: 120,
+            image: Product3
+        },
+        {
+            id: 4,
+            name: "Botilium Fourth",
+            category: "Professional Aesthetic Device",
+            price: 120,
+            image: Product4
+        }
+    ];
+
+    function nextProduct() {
+        activeIndex = (activeIndex + 1) % products.length;
+    }
+
+    function previousProduct() {
+        activeIndex = (activeIndex - 1 + products.length) % products.length;
+    }
 </script>
 
 <svelte:head>
@@ -23,7 +69,7 @@
     />
 </svelte:head>
 
-<div class="relative w-full overflow-hidden carousel-image mt-14 md:mt-6 lg:mt-8">
+<div class="relative  w-full overflow-hidden carousel-image mt-14 md:mt-6 lg:mt-8">
     <Carousel {images} duration={3900}>
         {#snippet slide({ index, Slide })}
             <div class="relative w-full ">
@@ -92,14 +138,212 @@
 </section>
 
 <!-- SHOP PRODUCTS SECTION -->
-<section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
+<!-- <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
     <div class="max-w-[1500px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div class="heading-5 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#0278BD] font-semibold">SHOP THE PRODUCTS</div>
         <button class="border border-green-500 text-green-500 hover:bg-green-500 hover:text-white transition-all duration-300 py-3 px-7 rounded-full font-semibold w-fit">
             Explore
         </button>
     </div>
+</section> -->
+
+<section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 md:py-16">
+
+    <div class="max-w-[1500px] mx-auto">
+
+        <!-- SECTION HEADER -->
+        <div class="flex items-center justify-between mb-8">
+
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0278BD]">
+                SHOP THE PRODUCTS
+            </h2>
+
+            <a
+                href="/shop"
+                class="text-xs text-green-600 border border-green-300 rounded-full px-4 py-2 hover:bg-green-500 hover:text-white transition-all duration-300"
+            >
+                View All
+            </a>
+
+        </div>
+
+
+        <!-- DESKTOP AND TABLET PRODUCT GRID -->
+        <div class="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+
+            {#each products as product (product.id)}
+
+                <a
+                    href="/shop"
+                    class="group min-w-0"
+                >
+
+                    <!-- PRODUCT IMAGE -->
+                    <div class="bg-[#F7F7F7] rounded-xl overflow-hidden aspect-square flex items-center justify-center p-5">
+
+                        <img
+                            src={product.image}
+                            alt={product.name}
+                            class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                        />
+
+                    </div>
+
+                    <!-- PRODUCT DETAILS -->
+                    <div class="pt-3 space-y-1">
+
+                        <h3 class="text-sm font-semibold text-gray-900">
+                            {product.name}
+                        </h3>
+
+                        <p class="text-[10px] text-gray-400">
+                            {product.category}
+                        </p>
+
+                        <p class="text-sm font-medium text-black pt-1">
+                            ${product.price.toFixed(2)}
+                        </p>
+
+                    </div>
+
+                </a>
+
+            {/each}
+
+        </div>
+
+
+        <!-- MOBILE PRODUCT CAROUSEL -->
+        <div class="sm:hidden">
+
+            <div class="overflow-hidden grid grid-cols-1">
+
+                {#key activeIndex}
+
+                    {@const product = products[activeIndex]}
+
+                    <a
+                        href="/shop"
+                        class="group min-w-0 [grid-area:1/1]"
+                        in:fly={{
+                            x: direction * 70,
+                            duration: 350,
+                            opacity: 0
+                        }}
+                        out:fly={{
+                            x: direction * -70,
+                            duration: 250,
+                            opacity: 0
+                        }}
+                    >
+
+                        <!-- PRODUCT IMAGE -->
+                        <div class="bg-[#F7F7F7] rounded-xl overflow-hidden aspect-square flex items-center justify-center p-6">
+
+                            <img
+                                src={product.image}
+                                alt={product.name}
+                                class="w-full h-full object-contain"
+                            />
+
+                        </div>
+
+                        <!-- PRODUCT DETAILS -->
+                        <div class="pt-4 space-y-1">
+
+                            <h3 class="text-sm font-semibold text-gray-900">
+                                {product.name}
+                            </h3>
+
+                            <p class="text-[10px] text-gray-400">
+                                {product.category}
+                            </p>
+
+                            <p class="text-sm font-medium text-black pt-1">
+                                ${product.price.toFixed(2)}
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                {/key}
+
+            </div>
+
+
+            <!-- MOBILE NAVIGATION -->
+            <div class="flex items-center justify-center gap-4 mt-8">
+
+                <!-- PREVIOUS -->
+                <button
+                    onclick={previousProduct}
+                    aria-label="Previous product"
+                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-[#0278BD] hover:text-white hover:border-[#0278BD] transition-all duration-300"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+
+
+                <!-- PRODUCT COUNTER -->
+                <span class="text-xs text-gray-400 tabular-nums min-w-[35px] text-center">
+                    {activeIndex + 1} / {products.length}
+                </span>
+
+
+                <!-- NEXT -->
+                <button
+                    onclick={nextProduct}
+                    aria-label="Next product"
+                    class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center hover:bg-[#0278BD] transition-all duration-300"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
+<style>
+    /* Mobile: show only the active product */
+    .product-card {
+        display: none;
+    }
+
+    .product-card.active {
+        display: block;
+    }
+
+    /* Tablet and desktop: show all products */
+    @media (min-width: 640px) {
+        .product-card {
+            display: block;
+        }
+    }
+</style>
 
 
