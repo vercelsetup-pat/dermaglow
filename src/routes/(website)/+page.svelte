@@ -23,7 +23,7 @@
     />
 </svelte:head>
 
-<div class="relative w-full overflow-hidden carousel-image">
+<div class="relative w-full overflow-hidden carousel-image mt-14 md:mt-6 lg:mt-8">
     <Carousel {images} duration={3900}>
         {#snippet slide({ index, Slide })}
             <div class="relative w-full ">
@@ -87,17 +87,9 @@
                     experiences.
                 </p>
             </div>
-
-            <!-- Explore -->
-            <div class="flex justify-center lg:justify-start">
-                <button class="border border-green-500 text-green-500 hover:bg-green-500 hover:text-white transition-all duration-300 py-3 px-7 rounded-full font-semibold w-fit">
-                    Explore
-                </button>
-            </div>
         </div>
     </div>
 </section>
-
 
 <!-- SHOP PRODUCTS SECTION -->
 <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
