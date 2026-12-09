@@ -11,11 +11,7 @@
 
     let categories = $state<NavigationCategory[]>([]);
     let loading = $state(true);
-
-    // desktop mega menu
     let shopOpen = $state(false);
-
-    // mobile drawer (separate state from desktop)
     let mobileOpen = $state(false);
     let mobileShopOpen = $state(false);
     let activeCategory = $state<Id | null>(null);
@@ -303,13 +299,16 @@
 <style>
     
 :global(:root) {
-    --nav-height: 76px;
-    --nav-height-mobile: 66px;
-    --nav-border: #edf1f4;
-    --nav-text: #0876b5;
+    --nav-height: 68px;
+    --nav-height-mobile: 62px;
+
+    --nav-border: #edf0f2;
+    --nav-text: #343a40;
     --nav-muted: #71808a;
-    --nav-soft: #f1f7fa;
+    --nav-soft: #f5f7f8;
     --nav-green: #29b24a;
+    --nav-blue: #0278bd;
+
     --nav-font: var(--font-sans, 'Inter', system-ui, sans-serif);
 }
 
@@ -319,10 +318,11 @@
 }
 
 .navbar {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     z-index: 999;
+
     width: 100%;
     height: var(--nav-height);
     padding: 0 clamp(24px, 6%, 100px);
@@ -331,10 +331,12 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
 
-    background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    /* Solid background */
+    background: #ffffff;
+    border-bottom: 1px solid var(--nav-border);
 
-    transition: background 0.3s ease;
+    /* Very subtle separation */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
 }
 
 .navbar-logo {
@@ -362,20 +364,31 @@
 
 .nav-link {
     position: relative;
+
     display: inline-flex;
     align-items: center;
     gap: 7px;
+
     padding: 9px 0;
+
     font-family: inherit;
     font-size: 13px;
-    font-weight: 550;
+    font-weight: 500;
     letter-spacing: 0.1px;
-        color: #fff;
+
+    color: #343a40;
     text-decoration: none;
+
     background: transparent;
     border: none;
     cursor: pointer;
+
     transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--nav-green);
 }
 
 .nav-link::after {
@@ -392,10 +405,6 @@
     transition: transform 0.25s ease;
 }
 
-.nav-link:hover,
-.nav-link.active {
-    color: var(--nav-text);
-}
 
 .nav-link:hover::after,
 .nav-link.active::after {
@@ -503,7 +512,7 @@
 .cart-link {
     display: flex;
     align-items: center;
-     color: #fff;
+    color: var(--nav-blue);
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -518,10 +527,31 @@
 }
 
 .menu-toggle {
-    display: none;
-    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 38px;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
 }
 
+.menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background: var(--nav-blue);
+    border-radius: 2px;
+
+    transition: width 0.2s ease;
+}
+.menu-toggle:hover span:last-child {
+    width: 16px;
+}
 /* Mobile overlay */
 
 .drawer-overlay {
@@ -734,8 +764,13 @@
     .navbar {
         height: var(--nav-height-mobile);
         padding: 0 20px;
+
         display: flex;
         justify-content: space-between;
+        align-items: center;
+
+        background: #ffffff;
+        border-bottom: 1px solid var(--nav-border);
     }
 
     .navbar-logo img {
@@ -746,39 +781,11 @@
         display: none;
     }
 
-    .menu-toggle {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        width: 32px;
-        height: 38px;
-        padding: 4px;
-        border: none;
-        background: transparent;
-        cursor: pointer;
+    .cart-link {
+        color: var(--nav-blue);
     }
 
-    .menu-toggle span {
-        width: 23px;
-        height: 2px;
-        background: var(--nav-text);
-        border-radius: 2px;
-        transition: width 0.2s ease;
-    }
-
-    .menu-toggle:hover span:last-child {
-        width: 16px;
-    }
-
-    .navbar-actions {
-        gap: 19px;
-    }
-
-    .cart-link svg {
-        width: 22px;
-        height: 22px;
-    }
+    /* Keep the rest of your existing mobile CSS */
 }
 
 @media (min-width: 769px) {

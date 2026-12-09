@@ -187,25 +187,7 @@
 
     /* Bottom detail */
 
-    .hero-bottom-line {
-        position: absolute;
-        z-index: 2;
-        bottom: 27px;
-        left: clamp(30px, 8%, 125px);
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        color: rgba(255, 255, 255, 0.78);
-        font-size: 9px;
-        font-weight: 600;
-        letter-spacing: 1.6px;
-    }
-
-    .hero-bottom-line .line {
-        width: 38px;
-        height: 1px;
-        background: var(--green);
-    }
+ 
 
     /* Tablet */
 
