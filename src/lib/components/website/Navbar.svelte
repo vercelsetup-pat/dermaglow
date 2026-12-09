@@ -108,62 +108,64 @@
     </a>
 
     <!-- DESKTOP NAVIGATION -->
-    <nav class="desktop-nav" aria-label="Main navigation">
-        <div
-            class="shop-wrapper"
-            role="presentation"
-            onpointerenter={handlePointerEnter}
-            onpointerleave={handlePointerLeave}
+   <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="/" class="nav-link">Home</a>
+
+    <div
+        class="shop-wrapper"
+        role="presentation"
+        onpointerenter={handlePointerEnter}
+        onpointerleave={handlePointerLeave}
+    >
+        <button
+            class="nav-link"
+            class:active={shopOpen}
+            onclick={() => (shopOpen = !shopOpen)}
+            aria-expanded={shopOpen}
+            aria-controls="shop-mega-menu"
         >
-            <button
-                class="nav-link"
-                class:active={shopOpen}
-                onclick={() => (shopOpen = !shopOpen)}
-                aria-expanded={shopOpen}
-                aria-controls="shop-mega-menu"
-            >
-                Shop
-                <span class="chevron" class:chevron-open={shopOpen} aria-hidden="true"></span>
-            </button>
+            Shop
+            <span class="chevron" class:chevron-open={shopOpen}></span>
+        </button>
 
-            {#if shopOpen}
-                <div class="shop-dropdown" id="shop-mega-menu">
-                    {#if loading}
-                        <p class="dropdown-message">Loading categories...</p>
-                    {:else if categories.length === 0}
-                        <p class="dropdown-message">No categories available.</p>
-                    {:else}
-                        <div class="mega-menu-content">
-                            {#each categories as category (category.id)}
-                                <div class="dropdown-category">
+        {#if shopOpen}
+            <div class="shop-dropdown" id="shop-mega-menu">
+                {#if loading}
+                    <p class="dropdown-message">Loading categories...</p>
+                {:else if categories.length === 0}
+                    <p class="dropdown-message">No categories available.</p>
+                {:else}
+                    <div class="mega-menu-content">
+                        {#each categories as category (category.id)}
+                            <div class="dropdown-category">
+                                <a
+                                    href={`/shop?categoryId=${category.id}`}
+                                    onclick={() => (shopOpen = false)}
+                                    class="dropdown-category-title"
+                                >
+                                    {category.name}
+                                </a>
+
+                                {#each category.subcategories as sub (sub.id)}
                                     <a
-                                        href={`/shop?categoryId=${category.id}`}
+                                        href={`/shop?categoryId=${category.id}&subcategoryId=${sub.id}`}
                                         onclick={() => (shopOpen = false)}
-                                        class="dropdown-category-title"
+                                        class="dropdown-subcategory"
                                     >
-                                        {category.name}
+                                        {sub.name}
                                     </a>
+                                {/each}
+                            </div>
+                        {/each}
+                    </div>
+                {/if}
+            </div>
+        {/if}
+    </div>
 
-                                    {#each category.subcategories as sub (sub.id)}
-                                        <a
-                                            href={`/shop?categoryId=${category.id}&subcategoryId=${sub.id}`}
-                                            onclick={() => (shopOpen = false)}
-                                            class="dropdown-subcategory"
-                                        >
-                                            {sub.name}
-                                        </a>
-                                    {/each}
-                                </div>
-                            {/each}
-                        </div>
-                    {/if}
-                </div>
-            {/if}
-        </div>
-
-        <a href="/about" class="nav-link">About us</a>
-        <a href="/contact" class="nav-link">Contact us</a>
-    </nav>
+    <a href="/about" class="nav-link">About Us</a>
+    <a href="/contact" class="nav-link">Contact Us</a>
+</nav>
 
     <!-- RIGHT ACTIONS -->
     <div class="navbar-actions">
@@ -299,18 +301,20 @@
 </aside>
 
 <style>
-    /* Variables are global so they work on the navbar, dropdown and drawer */
     :global(:root) {
-        --nav-height: 82px;
-        --nav-height-mobile: 72px;
-        --nav-border: #eef1ee;
-        --nav-text: #1f2a24;
-        --nav-muted: #6b7a72;
-        --nav-soft: #f4f9f5;
-        --nav-font: var(--font-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif);
+        --nav-height: 62px;
+        --nav-height-mobile: 60px;
+        --nav-border: #e9eef2;
+        --nav-text: #0278bd;
+        --nav-muted: #6b7a85;
+        --nav-soft: #f1f7fa;
+        --nav-font: var(
+            --font-sans,
+            'Inter',
+            system-ui,
+            sans-serif
+        );
     }
-
-    /* ---------- NAVBAR ---------- */
 
     .navbar,
     .mobile-drawer {
@@ -320,24 +324,28 @@
     .navbar {
         position: sticky;
         top: 0;
-        z-index: 100;
+        z-index: 999;
         width: 100%;
         height: var(--nav-height);
-        padding: 0 5%;
+        padding: 0 4%;
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        background: #fff;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--nav-border);
+        transition: box-shadow 0.25s ease;
     }
 
     .navbar-logo {
         display: inline-flex;
         justify-self: start;
+        align-items: center;
     }
 
     .navbar-logo img {
-        width: 145px;
+        width: 90px;
         height: auto;
         display: block;
         object-fit: contain;
@@ -349,52 +357,57 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: clamp(32px, 5vw, 72px);
+        gap: clamp(30px, 6vw, 75px);
         height: 100%;
     }
 
     .nav-link {
         position: relative;
+
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 6px 0;
-        font: inherit;
-        font-size: 14px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
+        gap: 7px;
+
+        padding: 7px 0;
+
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
         color: var(--nav-text);
+
         text-decoration: none;
         background: transparent;
         border: none;
         cursor: pointer;
-        transition: color 0.25s ease;
+
+        transition: color 0.2s ease;
     }
 
-    /* soft underline on hover */
     .nav-link::after {
         content: '';
         position: absolute;
-        left: 0;
         bottom: 0;
+        left: 0;
+
         width: 100%;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--color-primary, #29b24a);
+        height: 1.5px;
+
+        background: #29b24a;
         transform: scaleX(0);
         transform-origin: left;
-        transition: transform 0.3s ease;
+        transition: transform 0.25s ease;
     }
 
     .nav-link:hover,
     .nav-link.active {
-        color: var(--color-primary, #29b24a);
+        color: #29b24a;
     }
 
     .nav-link:hover::after,
     .nav-link.active::after {
         transform: scaleX(1);
     }
+
 
     .nav-link:focus-visible,
     .cart-link:focus-visible,
@@ -418,37 +431,38 @@
     }
 
     .shop-wrapper {
-        /* no position: relative here, so the dropdown spans the whole navbar */
-        height: 100%;
-        display: flex;
-        align-items: center;
-    }
+    position: relative;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+}
 
     /* ---------- MEGA MENU ---------- */
 
     .shop-dropdown {
         position: absolute;
         top: 100%;
-        left: 0;
-        width: 100%;
-        max-height: min(70vh, 560px);
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: min(850px, 90vw);
+        max-height: 70vh;
         overflow-y: auto;
+
         background: #fff;
-        border-bottom: 1px solid var(--nav-border);
-        box-shadow: 0 18px 30px rgba(31, 42, 36, 0.06);
+        border: 1px solid var(--nav-border);
+        border-radius: 0 0 12px 12px;
+
+        box-shadow: 0 15px 35px rgb(0 0 0 / 0.08);
         z-index: 200;
-        animation: megaMenuIn 0.22s ease;
     }
 
     .mega-menu-content {
-        width: min(100% - 10%, 1300px);
-        margin: 0 auto;
-        padding: 40px 0 46px;
+        padding: 30px;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        column-gap: 56px;
-        row-gap: 34px;
-        align-items: start;
+        gap: 30px;
     }
 
     .dropdown-category {
@@ -456,46 +470,37 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
-        min-width: 0;
     }
 
     .dropdown-category-title {
-        width: 100%;
-        padding-bottom: 10px;
-        margin-bottom: 4px;
-        font-size: 15px;
-        font-weight: 600;
-        line-height: 1.3;
-        color: var(--nav-text);
-        text-decoration: none;
-        border-bottom: 2px solid var(--nav-soft);
-        transition: color 0.2s ease;
-    }
+    font-size: 14px;
+    font-weight: 600;
+    color: #0278bd;
+    text-decoration: none;
+}
 
-    .dropdown-subcategory {
-        font-size: 14px;
-        line-height: 1.5;
-        color: var(--nav-muted);
-        text-decoration: none;
-        transition:
-            color 0.2s ease,
-            transform 0.2s ease;
-    }
+.dropdown-subcategory {
+    font-size: 13px;
+    color: #6b7a85;
+    text-decoration: none;
+}
 
-    .dropdown-category-title:hover,
-    .dropdown-subcategory:hover {
-        color: var(--color-primary, #29b24a);
-    }
+.dropdown-category-title:hover,
+.dropdown-subcategory:hover {
+    color: #29b24a;
+}
+
+   
 
     .dropdown-subcategory:hover {
         transform: translateX(3px);
     }
 
     .dropdown-message {
-        padding: 30px 5%;
-        font-size: 14px;
-        color: #888;
-    }
+    padding: 25px;
+    color: #777;
+    font-size: 13px;
+}
 
     @media (max-width: 1024px) {
         .mega-menu-content {
@@ -507,29 +512,31 @@
     /* ---------- ACTIONS ---------- */
 
     .navbar-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 20px;
-    }
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+}
 
-    .cart-link {
-        display: flex;
-        align-items: center;
-        color: var(--nav-text);
-        transition:
-            color 0.2s ease,
-            transform 0.2s ease;
-    }
+.cart-link {
+    display: flex;
+    align-items: center;
+    color: #0278bd;
+    transition: color 0.2s ease;
+}
 
-    .cart-link:hover {
-        color: var(--color-primary, #29b24a);
-        transform: translateY(-2px);
-    }
+.cart-link:hover {
+    color: #29b24a;
+}
 
-    .menu-toggle {
-        display: none;
-    }
+.cart-link svg {
+    width: 24px;
+    height: 24px;
+}
+
+.menu-toggle {
+    display: none;
+}
 
     /* ---------- MOBILE DRAWER ---------- */
 
@@ -728,56 +735,55 @@
     /* ---------- RESPONSIVE ---------- */
 
     @media (max-width: 768px) {
-        .navbar {
-            height: var(--nav-height-mobile);
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .navbar-logo img {
-            width: 125px;
-        }
-
-        .desktop-nav {
-            display: none;
-        }
-
-        .menu-toggle {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 5px;
-            width: 30px;
-            height: 35px;
-            padding: 4px;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-        }
-
-        .menu-toggle span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            border-radius: 2px;
-            background: var(--nav-text);
-        }
-
-        .navbar-actions {
-            gap: 18px;
-        }
-
-        .cart-link svg {
-            width: 23px;
-            height: 23px;
-        }
+    .navbar {
+        height: var(--nav-height-mobile);
+        padding: 0 18px;
+        display: flex;
+        justify-content: space-between;
     }
 
-    @media (min-width: 769px) {
-        .mobile-drawer,
-        .drawer-overlay {
-            display: none;
-        }
+    .navbar-logo img {
+        width: 85px;
     }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 30px;
+        height: 35px;
+        padding: 4px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        width: 22px;
+        height: 2px;
+        background: #0278bd;
+        border-radius: 2px;
+    }
+
+    .navbar-actions {
+        gap: 16px;
+    }
+
+    .cart-link svg {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+@media (min-width: 769px) {
+    .mobile-drawer,
+    .drawer-overlay {
+        display: none;
+    }
+}
 </style>
