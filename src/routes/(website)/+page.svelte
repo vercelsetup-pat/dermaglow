@@ -10,7 +10,7 @@
     import {AwardOutline } from "flowbite-svelte-icons"
     import { Carousel } from "flowbite-svelte";
     import { fly } from 'svelte/transition';
-
+import { onMount } from 'svelte';
     let activeIndex = $state(0);
     let direction = $state(1);
     const images = [
@@ -49,13 +49,44 @@
         }
     ];
 
+     let autoPlayTimer: ReturnType<typeof setInterval>;
+
     function nextProduct() {
+        direction = 1;
         activeIndex = (activeIndex + 1) % products.length;
     }
 
     function previousProduct() {
+        direction = -1;
         activeIndex = (activeIndex - 1 + products.length) % products.length;
     }
+
+    function startAutoPlay() {
+        clearInterval(autoPlayTimer);
+
+        autoPlayTimer = setInterval(() => {
+            direction = 1;
+            activeIndex = (activeIndex + 1) % products.length;
+        }, 5000);
+    }
+
+    function handleNavigation(action: 'next' | 'previous') {
+        if (action === 'next') {
+            nextProduct();
+        } else {
+            previousProduct();
+        }
+
+        startAutoPlay();
+    }
+
+    onMount(() => {
+        startAutoPlay();
+
+        return () => {
+            clearInterval(autoPlayTimer);
+        };
+    });
 </script>
 
 <svelte:head>
@@ -137,15 +168,6 @@
     </div>
 </section>
 
-<!-- SHOP PRODUCTS SECTION -->
-<!-- <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
-    <div class="max-w-[1500px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="heading-5 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#0278BD] font-semibold">SHOP THE PRODUCTS</div>
-        <button class="border border-green-500 text-green-500 hover:bg-green-500 hover:text-white transition-all duration-300 py-3 px-7 rounded-full font-semibold w-fit">
-            Explore
-        </button>
-    </div>
-</section> -->
 
 <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 md:py-16">
 
@@ -158,15 +180,7 @@
                 SHOP THE PRODUCTS
             </h2>
 
-            <a
-                href="/shop"
-                class="text-xs text-green-600 border border-green-300 rounded-full px-4 py-2 hover:bg-green-500 hover:text-white transition-all duration-300"
-            >
-                View All
-            </a>
-
         </div>
-
 
         <!-- DESKTOP AND TABLET PRODUCT GRID -->
         <div class="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
@@ -212,10 +226,10 @@
 
         </div>
 
-
         <!-- MOBILE PRODUCT CAROUSEL -->
         <div class="sm:hidden">
 
+            <!-- SLIDER -->
             <div class="overflow-hidden grid grid-cols-1">
 
                 {#key activeIndex}
@@ -226,13 +240,13 @@
                         href="/shop"
                         class="group min-w-0 [grid-area:1/1]"
                         in:fly={{
-                            x: direction * 70,
-                            duration: 350,
+                            x: direction * 90,
+                            duration: 700,
                             opacity: 0
                         }}
                         out:fly={{
-                            x: direction * -70,
-                            duration: 250,
+                            x: direction * -90,
+                            duration: 700,
                             opacity: 0
                         }}
                     >
@@ -271,16 +285,17 @@
 
             </div>
 
-
             <!-- MOBILE NAVIGATION -->
-            <div class="flex items-center justify-center gap-4 mt-8">
+            <div class="flex items-center justify-center gap-5 mt-8">
 
-                <!-- PREVIOUS -->
+                <!-- PREVIOUS BUTTON -->
                 <button
-                    onclick={previousProduct}
+                    type="button"
+                    onclick={() => handleNavigation('previous')}
                     aria-label="Previous product"
-                    class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-[#0278BD] hover:text-white hover:border-[#0278BD] transition-all duration-300"
+                    class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-[#0278BD] hover:text-white hover:border-[#0278BD] transition-all duration-300 cursor-pointer"
                 >
+
                     <svg
                         viewBox="0 0 24 24"
                         class="w-4 h-4"
@@ -292,21 +307,22 @@
                     >
                         <path d="M15 18l-6-6 6-6"/>
                     </svg>
-                </button>
 
+                </button>
 
                 <!-- PRODUCT COUNTER -->
                 <span class="text-xs text-gray-400 tabular-nums min-w-[35px] text-center">
                     {activeIndex + 1} / {products.length}
                 </span>
 
-
-                <!-- NEXT -->
+                <!-- NEXT BUTTON -->
                 <button
-                    onclick={nextProduct}
+                    type="button"
+                    onclick={() => handleNavigation('next')}
                     aria-label="Next product"
-                    class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center hover:bg-[#0278BD] transition-all duration-300"
+                    class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center hover:bg-[#0278BD] transition-all duration-300 cursor-pointer"
                 >
+
                     <svg
                         viewBox="0 0 24 24"
                         class="w-4 h-4"
@@ -318,6 +334,7 @@
                     >
                         <path d="M9 18l6-6-6-6"/>
                     </svg>
+
                 </button>
 
             </div>

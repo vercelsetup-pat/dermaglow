@@ -7,48 +7,30 @@
 <Footer footerType="socialmedia" class="bg-[#F7F7F7]">
   <div class="md:flex md:justify-between ">
     <div class="mb-6 md:mb-0">
-      <FooterBrand href="https://flowbite.com" src={logo} alt="Flowbite Logo"  />
+        <FooterBrand href="https://flowbite.com" src={logo} alt="Flowbite Logo"  />
     </div>
     <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-6">
       <div>
-        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Resources</h2>
+        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Contact Us</h2>
         <FooterLinkGroup>
-        
-          <FooterLink class="mb-4" href="/">Tailwind CSS</FooterLink>
+            <FooterLink class="mb-4" href="/">Dermaglowng@gmail.com</FooterLink>
+            <FooterLink class="mb-4" href="/">@dermaglowng</FooterLink>
+            <FooterLink class="mb-4" href="/">07045066497</FooterLink>
         </FooterLinkGroup>
       </div>
       <div>
-        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
+        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Links</h2>
         <FooterLinkGroup>
-          <FooterLink class="mb-4" href="/">GitHub</FooterLink>
-          <FooterLink class="mb-4" href="/">Discord</FooterLink>
-        </FooterLinkGroup>
-      </div>
-      <div>
-        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
-        <FooterLinkGroup>
-          <FooterLink class="mb-4" href="/">Privacy Policy</FooterLink>
+          <FooterIcon href="/">
+            <FacebookSolid class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white" />
+        </FooterIcon>
           <FooterLink class="mb-4" href="/">Terms & Conditions</FooterLink>
         </FooterLinkGroup>
       </div>
     </div>
   </div>
   <hr class="my-6 border-gray-200 sm:mx-auto lg:my-8 dark:border-gray-700" />
-  <div class="sm:flex sm:items-center sm:justify-between">
-    <FooterCopyright href="/" by="Flowbite™" />
-    <div class="mt-4 flex space-x-6 sm:mt-0 sm:justify-center rtl:space-x-reverse">
-      <FooterIcon href="/">
-        <FacebookSolid class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white" />
-      </FooterIcon>
-      <FooterIcon href="/">
-        <DiscordSolid class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white" />
-      </FooterIcon>
-      <FooterIcon href="/">
-        <TwitterSolid class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white" />
-      </FooterIcon>
-      <FooterIcon href="/">
-        <GithubSolid class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white" />
-      </FooterIcon>
-    </div>
+  <div class="items-center justify-between">
+    <FooterCopyright href="/" by="SoftwareFactory™" />
   </div>
 </Footer>
