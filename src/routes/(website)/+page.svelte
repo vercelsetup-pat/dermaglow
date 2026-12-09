@@ -1,6 +1,8 @@
 
 <script lang="ts">
-    import Image1 from '#lib/assets/header.png';
+    import Image1 from '#lib/assets/image 16.png';
+    import Image2 from '#lib/assets/image20.png';
+    import {AwardOutline } from "flowbite-svelte-icons"
 </script>
 
 <svelte:head>
@@ -21,14 +23,14 @@
         <div class="hero-content">
             <div class="hero-heading">
                 <h1>Empowering Beauty <span>Through Safe Solutions</span></h1>
-                <p>
+                <!-- <p>
                     To empower aesthetic professionals with safe, effective,
                     and innovative solutions that deliver real clinical
                     results, enhance patient confidence, and build
                     long-term success for our partners.
-                </p>
+                </p> -->
 
-                <div class="hero-actions">
+                <!-- <div class="hero-actions">
                     <a href="/shop" class="btn">
                         Explore Products
                         <svg
@@ -44,9 +46,92 @@
                             <path d="m13 6 6 6-6 6" />
                         </svg>
                     </a>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="w-full border-b border-gray-200 px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
+    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] items-center gap-10 lg:gap-12 xl:gap-16">
+        <!-- Image -->
+        <div class="w-full flex justify-center">
+            <img
+                src={Image2}
+                alt="Three girls"
+                class="w-full max-w-[320px] sm:max-w-[420px] lg:max-w-full h-[380px] sm:h-[480px] lg:h-[580px] xl:h-[650px] object-cover rounded-t-[200px] sm:rounded-t-[280px] lg:rounded-t-[320px]"
+            />
+        </div>
+        <!-- Content -->
+        <div class="about dermaglow w-full min-w-0">
+            <div class="heading-5 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#0278BD] font-semibold leading-tight">
+                OUR VISION & MISSION
+            </div>
+
+            <p class="text-base sm:text-lg lg:text-xl xl:text-2xl text-[#767676] leading-relaxed mt-5">
+                DermaGlow Aesthetics Ltd is a leading distributor
+                of advanced medical aesthetic products in Nigeria.
+                We partner with trusted professionals to deliver
+                exceptional aesthetic solutions.
+            </p>
+
+            <!-- Feature Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mt-8">
+                <!-- Card 1 -->
+                <div class="border border-gray-300 rounded-tl-4xl rounded-br-4xl p-5 sm:p-6 space-y-3">
+                    <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
+                    <div class="font-bold text-lg sm:text-xl"> Quality</div>
+
+                    <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
+                        DermaGlow Aesthetics Ltd is a leading
+                        distributor of advanced medical aesthetic
+                        products. We partner with trusted
+                        professionals.
+                    </p>
+                </div>
+
+                <div class="border border-gray-300 rounded-bl-4xl rounded-tr-4xl p-5 sm:p-6 space-y-3">
+                    <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
+                    <div class="font-bold text-lg sm:text-xl">Innovation</div>
+                    <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
+                        We bring innovative aesthetic technologies
+                        and advanced solutions to professionals
+                        and their clients.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="border border-gray-300 rounded-tl-4xl rounded-br-4xl p-5 sm:p-6 space-y-3">
+                    <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
+                    <div class="font-bold text-lg sm:text-xl">Excellence</div>
+                    <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
+                        We are committed to delivering exceptional
+                        products and outstanding customer
+                        experiences.
+                    </p>
+                </div>
+                <!-- Card 4 -->
+                <div class="border border-gray-300 rounded-bl-4xl rounded-tr-4xl p-5 sm:p-6 space-y-3">
+                    <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
+                    <div class="font-bold text-lg sm:text-xl">Trust</div>
+                    <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
+                        We build lasting relationships through
+                        reliability, professionalism and
+                        trusted partnerships.
+                    </p>
                 </div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- SHOP PRODUCTS SECTION -->
+<section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
+    <div class="max-w-[1500px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="heading-5 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#0278BD] font-semibold">SHOP THE PRODUCTS</div>
+        <button class="border border-green-500 text-green-500 hover:bg-green-500 hover:text-white transition-all duration-300 py-3 px-7 rounded-full font-semibold w-fit">
+            Explore
+        </button>
     </div>
 </section>
 
@@ -66,7 +151,7 @@
     .hero {
         position: relative;
         width: 100%;
-        height: clamp(480px, 48vw, 690px);
+        height: clamp(600px, 90vw, 900px);
         overflow: hidden;
         isolation: isolate;
         background: #64717b;
@@ -87,14 +172,7 @@
         position: absolute;
         inset: 0;
         z-index: 1;
-        background:
-            linear-gradient(
-                90deg,
-                rgba(16, 31, 43, 0.76) 0%,
-                rgba(16, 31, 43, 0.57) 30%,
-                rgba(16, 31, 43, 0.20) 63%,
-                rgba(16, 31, 43, 0.04) 100%
-            );
+        
         pointer-events: none;
     }
 
