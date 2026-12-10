@@ -111,11 +111,9 @@
             <span class="chevron" class:chevron-open={shopOpen}></span>
         </button>
 
-        {#if shopOpen}
+        {#if shopOpen && !loading}
             <div class="shop-dropdown" id="shop-mega-menu">
-                {#if loading}
-                    <p class="dropdown-message">Loading categories...</p>
-                {:else if categories.length === 0}
+                {#if categories.length === 0}
                     <p class="dropdown-message">No categories available.</p>
                 {:else}
                     <div class="mega-menu-content">
@@ -218,11 +216,9 @@
                     <span class="drawer-arrow" aria-hidden="true">{mobileShopOpen ? '−' : '+'}</span>
                 </button>
 
-                {#if mobileShopOpen}
+                {#if mobileShopOpen && !loading}
                     <div class="drawer-categories">
-                        {#if loading}
-                            <p class="dropdown-message">Loading categories...</p>
-                        {:else if categories.length === 0}
+                        {#if categories.length === 0}
                             <p class="dropdown-message">No categories available.</p>
                         {:else}
                             {#each categories as category (category.id)}
