@@ -103,6 +103,7 @@
     />
 </svelte:head>
 
+<!--Hero Caoursel Section-->
 <div class="relative  w-full overflow-hidden carousel-image mt-14 md:mt-6 lg:mt-8">
     <Carousel {images} duration={3900}>
         {#snippet slide({ index, Slide })}
@@ -114,65 +115,156 @@
     </Carousel>
 </div>
 
-<section class="w-full border-b border-gray-200 px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
-    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] items-center gap-8 lg:gap-12 xl:gap-16">
+<!--Who we are-->
 
-        <div class="order-1 lg:order-2 w-full min-w-0 text-center lg:text-left">
-            <div class="heading-5 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#0278BD] font-semibold leading-tight">
-                OUR VISION & MISSION
+
+<section class="relative w-full overflow-hidden bg-white border-b border-gray-100">
+    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-20 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16 xl:gap-24">
+
+            <!-- LEFT COLUMN: INTRODUCTION, MOBILE IMAGE, VISION & MISSION -->
+            <div class="order-1 w-full min-w-0">
+
+                <!-- Eyebrow -->
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-9 h-[2px] bg-[#29B24A]"></span>
+                    <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#29B24A]">
+                        About DermaGlow
+                    </span>
+                </div>
+
+                <!-- Heading -->
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-bold tracking-tight text-gray-950 leading-[1.15]">
+                    Empowering Beauty
+                    <span class="block text-[#0278BD] mt-2">Through Innovation.</span>
+                </h2>
+
+                <!-- Introduction -->
+                <div class="mt-6 space-y-4 max-w-2xl">
+                    <p class="text-sm sm:text-base text-gray-500 leading-[1.9]">
+                        DermaGlow Aesthetics Ltd is a distributor of advanced medical aesthetic products, partnering with trusted international manufacturers to bring innovative solutions to aesthetic professionals.
+                    </p>
+                    <p class="text-sm sm:text-base text-gray-500 leading-[1.9]">
+                        Beyond supplying products, we support clinics and professionals with quality solutions designed to enhance their services and support their growth.
+                    </p>
+                </div>
+
+                <!-- IMAGE: SHOWN HERE ON MOBILE, IN RIGHT COLUMN ON DESKTOP -->
+                <div class="lg:hidden mt-8 sm:mt-10">
+                    <div class="relative w-full max-w-[520px] mx-auto">
+                        <div class="absolute inset-[8%] rounded-full bg-[#0278BD]/[0.055]"></div>
+                        <div class="absolute inset-[2%] rounded-full border border-[#0278BD]/20"></div>
+                        <div class="absolute inset-[16%] rounded-full border border-[#29B24A]/30"></div>
+
+                        <div class="relative z-10 flex justify-center items-center py-7">
+                            <img
+                                src={Image2}
+                                alt="DermaGlow aesthetic professionals"
+                                class="w-[82%] sm:w-[76%] h-[320px] sm:h-[420px] object-cover rounded-t-[200px] sm:rounded-t-[240px] rounded-b-2xl shadow-[0_20px_60px_rgba(2,120,189,0.10)]"
+                                loading="lazy"
+                            />
+                        </div>
+
+                        <div class="absolute z-20 bottom-8 sm:bottom-10 left-0 sm:left-2 bg-white rounded-2xl shadow-xl border border-gray-100 px-3 sm:px-5 py-3 sm:py-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-[#29B24A]/10 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-[#29B24A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-gray-900">Advancing Aesthetics</p>
+                                <p class="text-[11px] sm:text-xs text-gray-400 mt-1">Innovation & Excellence</p>
+                            </div>
+                        </div>
+
+                        <span class="absolute top-10 right-[12%] w-3.5 h-3.5 bg-[#29B24A] rounded-full shadow-lg shadow-[#29B24A]/20"></span>
+                        <span class="absolute bottom-16 right-[5%] w-3 h-3 bg-[#0278BD] rounded-full"></span>
+                    </div>
+                </div>
+
+                <!-- VISION & MISSION -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-9">
+
+                    <!-- Vision -->
+                    <div class="group relative overflow-hidden border border-gray-200 rounded-2xl p-5 sm:p-6 hover:border-[#0278BD]/40 hover:shadow-[0_12px_35px_rgba(2,120,189,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-[#0278BD]/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-[#0278BD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest text-gray-300">01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">Our Vision</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            To become a trusted partner in advancing aesthetic care through innovation, quality, and excellence.
+                        </p>
+                        <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-[#0278BD] group-hover:w-full transition-all duration-500"></div>
+                    </div>
+
+                    <!-- Mission -->
+                    <div class="group relative overflow-hidden border border-gray-200 rounded-2xl p-5 sm:p-6 hover:border-[#29B24A]/40 hover:shadow-[0_12px_35px_rgba(41,178,74,0.08)] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-[#29B24A]/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-[#29B24A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <circle cx="12" cy="12" r="1"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold tracking-widest text-gray-300">02</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">Our Mission</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            To empower aesthetic professionals with reliable, effective, and innovative solutions that support better patient experiences and long-term growth.
+                        </p>
+                        <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-[#29B24A] group-hover:w-full transition-all duration-500"></div>
+                    </div>
+                </div>
+
+               
             </div>
 
-            <p class="text-sm sm:text-base lg:text-lg text-[#767676] leading-relaxed mt-5 max-w-2xl mx-auto lg:mx-0">
-                Our core mission is to empower aestheticprofessionals 
-                with safe, and effective solutionsthat 
-                enhance beauty.
-            </p>
-        </div>
-        <!-- Image: second on mobile, first on desktop -->
-        <div class="order-2 lg:order-1 w-full flex justify-center">
-            <img
-                src={Image2}
-                alt="Three girls"
-                class="w-full max-w-[320px] sm:max-w-[420px] lg:max-w-full h-[380px] sm:h-[480px] lg:h-[580px] xl:h-[650px] object-cover rounded-t-[200px] sm:rounded-t-[280px] lg:rounded-t-[320px]"
-            />
-        </div>
-        <!-- Feature cards and Explore button -->
-        <div class="order-3 lg:order-3 w-full min-w-0 lg:col-start-2 space-y-5">
+            <!-- RIGHT COLUMN: IMAGE ON DESKTOP -->
+            <div class="hidden lg:block relative order-2 w-full max-w-[570px] mx-auto lg:mx-0">
+                <div class="absolute inset-[8%] rounded-full bg-[#0278BD]/[0.055]"></div>
+                <div class="absolute inset-[2%] rounded-full border border-[#0278BD]/20"></div>
+                <div class="absolute inset-[16%] rounded-full border border-[#29B24A]/30"></div>
 
-            <!-- Quality -->
-            <div class="border border-gray-300 rounded-br-4xl p-5 sm:p-6 space-y-3">
-                <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
-                <div class="font-bold text-lg sm:text-xl">Who We Are</div>
+                <div class="relative z-10 flex justify-center items-center py-8">
+                    <img
+                        src={Image2}
+                        alt="DermaGlow aesthetic professionals"
+                        class="w-[76%] h-[540px] object-cover rounded-t-[260px] rounded-b-2xl shadow-[0_20px_60px_rgba(2,120,189,0.10)]"
+                        loading="lazy"
+                    />
+                </div>
 
-                <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
-                    DermaGlow Aesthetics Ltd is a leading distributor 
-                    of advanced medical aesthetic products in Nigeria. 
-                    We partner with trusted international manufacturers to
-                    deliver safe, high-quality, and results-driven
-                    solutions to clinics and professionals. We don’t just 
-                    supply products we help clinics grow, increase revenue, and deliver
-                    outstanding patient results.
-                </p>
+                <div class="absolute z-20 bottom-12 left-0 lg:-left-5 bg-white rounded-2xl shadow-xl border border-gray-100 px-5 py-4 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-[#29B24A]/10 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-[#29B24A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-900">Advancing Aesthetics</p>
+                        <p class="text-xs text-gray-400 mt-1">Innovation & Excellence</p>
+                    </div>
+                </div>
+
+                <span class="absolute top-12 right-[12%] w-4 h-4 bg-[#29B24A] rounded-full shadow-lg shadow-[#29B24A]/20"></span>
+                <span class="absolute bottom-20 right-[5%] w-3 h-3 bg-[#0278BD] rounded-full"></span>
             </div>
 
-            <!-- Excellence -->
-            <div class="border border-gray-300 rounded-tl-4xl p-5 sm:p-6 space-y-3">
-                <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
-                <div class="font-bold text-lg sm:text-xl">Our Mission</div>
-
-                <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
-                    To empower aesthetic professionals with
-                    safe, effective, and innovative solutions that
-                    deliver real clinical results, enhance patient
-                    confidence, and build long-term success
-                    for our partners.
-                </p>
-            </div>
         </div>
     </div>
 </section>
 
 
+
+
+<!--Shop The product-->
 <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 md:py-16">
     <div class="max-w-[1500px] mx-auto">
 
@@ -279,7 +371,7 @@
     </div>
 </section>
 
-
+<!--Dr. pen product-->
 <section class="relative w-full overflow-hidden bg-white border-t border-gray-100">
 
     <div class="relative max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16
