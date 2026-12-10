@@ -10,9 +10,11 @@
     import {AwardOutline } from "flowbite-svelte-icons"
     import { Carousel } from "flowbite-svelte";
     import { fly } from 'svelte/transition';
-import { onMount } from 'svelte';
+    import { onMount } from 'svelte';
+
     let activeIndex = $state(0);
     let direction = $state(1);
+    
     const images = [
         { src: Image1, title: "Image 1" },
         { src: Image3, title: "Image 2" }
@@ -114,7 +116,6 @@ import { onMount } from 'svelte';
 <section class="w-full border-b border-gray-200 px-5 sm:px-8 lg:px-12 xl:px-16 py-16 md:py-24 lg:py-32">
     <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] items-center gap-8 lg:gap-12 xl:gap-16">
 
-        <!-- Heading and introduction: first on mobile -->
         <div class="order-1 lg:order-2 w-full min-w-0 text-center lg:text-left">
             <div class="heading-5 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#0278BD] font-semibold leading-tight">
                 OUR VISION & MISSION
@@ -127,7 +128,6 @@ import { onMount } from 'svelte';
                 exceptional aesthetic solutions.
             </p>
         </div>
-
         <!-- Image: second on mobile, first on desktop -->
         <div class="order-2 lg:order-1 w-full flex justify-center">
             <img
@@ -136,7 +136,6 @@ import { onMount } from 'svelte';
                 class="w-full max-w-[320px] sm:max-w-[420px] lg:max-w-full h-[380px] sm:h-[480px] lg:h-[580px] xl:h-[650px] object-cover rounded-t-[200px] sm:rounded-t-[280px] lg:rounded-t-[320px]"
             />
         </div>
-
         <!-- Feature cards and Explore button -->
         <div class="order-3 lg:order-3 w-full min-w-0 lg:col-start-2 space-y-5">
 
@@ -170,124 +169,59 @@ import { onMount } from 'svelte';
 
 
 <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 md:py-16">
-
     <div class="max-w-[1500px] mx-auto">
 
         <!-- SECTION HEADER -->
         <div class="flex items-center justify-between mb-8">
-
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0278BD]">
-                SHOP THE PRODUCTS
-            </h2>
-
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0278BD]">SHOP THE PRODUCTS</h2>
         </div>
 
         <!-- DESKTOP AND TABLET PRODUCT GRID -->
         <div class="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-
             {#each products as product (product.id)}
 
-                <a
-                    href="/shop"
-                    class="group min-w-0"
-                >
-
-                    <!-- PRODUCT IMAGE -->
+                <a href="/shop" class="group min-w-0">
                     <div class="bg-[#F7F7F7] rounded-xl overflow-hidden aspect-square flex items-center justify-center p-5">
-
-                        <img
-                            src={product.image}
-                            alt={product.name}
-                            class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                        />
-
+                        <img src={product.image} alt={product.name} class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"/>
                     </div>
 
                     <!-- PRODUCT DETAILS -->
                     <div class="pt-3 space-y-1">
-
-                        <h3 class="text-sm font-semibold text-gray-900">
-                            {product.name}
-                        </h3>
-
-                        <p class="text-[10px] text-gray-400">
-                            {product.category}
-                        </p>
-
-                        <p class="text-sm font-medium text-black pt-1">
-                            ${product.price.toFixed(2)}
-                        </p>
-
+                        <h3 class="text-sm font-semibold text-gray-900">{product.name}</h3>
+                        <p class="text-[10px] text-gray-400"> {product.category}</p>
+                        <p class="text-sm font-medium text-black pt-1">${product.price.toFixed(2)}</p>
                     </div>
-
                 </a>
-
             {/each}
-
         </div>
 
         <!-- MOBILE PRODUCT CAROUSEL -->
         <div class="sm:hidden">
-
-            <!-- SLIDER -->
             <div class="overflow-hidden grid grid-cols-1">
-
                 {#key activeIndex}
-
                     {@const product = products[activeIndex]}
 
-                    <a
-                        href="/shop"
-                        class="group min-w-0 [grid-area:1/1]"
-                        in:fly={{
-                            x: direction * 90,
-                            duration: 700,
-                            opacity: 0
-                        }}
-                        out:fly={{
-                            x: direction * -90,
-                            duration: 700,
-                            opacity: 0
-                        }}
-                    >
+                    <a href="/shop" class="group min-w-0 [grid-area:1/1]"
+                        in:fly={{ x: direction * 90, duration: 700, opacity: 0}}
+                        out:fly={{x: direction * -90,duration: 700,opacity: 0 }} >
 
                         <!-- PRODUCT IMAGE -->
                         <div class="bg-[#F7F7F7] rounded-xl overflow-hidden aspect-square flex items-center justify-center p-6">
-
-                            <img
-                                src={product.image}
-                                alt={product.name}
-                                class="w-full h-full object-contain"
-                            />
-
+                            <img src={product.image} alt={product.name} class="w-full h-full object-contain"/>
                         </div>
 
                         <!-- PRODUCT DETAILS -->
                         <div class="pt-4 space-y-1">
-
-                            <h3 class="text-sm font-semibold text-gray-900">
-                                {product.name}
-                            </h3>
-
-                            <p class="text-[10px] text-gray-400">
-                                {product.category}
-                            </p>
-
-                            <p class="text-sm font-medium text-black pt-1">
-                                ${product.price.toFixed(2)}
-                            </p>
-
+                            <h3 class="text-sm font-semibold text-gray-900">{product.name}</h3>
+                            <p class="text-[10px] text-gray-400">{product.category} </p>
+                            <p class="text-sm font-medium text-black pt-1"> ${product.price.toFixed(2)}</p>
                         </div>
-
                     </a>
-
                 {/key}
-
             </div>
 
             <!-- MOBILE NAVIGATION -->
             <div class="flex items-center justify-center gap-5 mt-8">
-
                 <!-- PREVIOUS BUTTON -->
                 <button
                     type="button"
@@ -334,33 +268,12 @@ import { onMount } from 'svelte';
                     >
                         <path d="M9 18l6-6-6-6"/>
                     </svg>
-
                 </button>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-<style>
-    /* Mobile: show only the active product */
-    .product-card {
-        display: none;
-    }
 
-    .product-card.active {
-        display: block;
-    }
-
-    /* Tablet and desktop: show all products */
-    @media (min-width: 640px) {
-        .product-card {
-            display: block;
-        }
-    }
-</style>
 
 
