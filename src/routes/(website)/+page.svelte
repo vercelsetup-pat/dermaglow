@@ -10,6 +10,7 @@
     import {AwardOutline } from "flowbite-svelte-icons"
     import { Carousel } from "flowbite-svelte";
     import { fly } from 'svelte/transition';
+    import DrPenImage from '#lib/assets/drpen.png'
     import { onMount } from 'svelte';
 
     let activeIndex = $state(0);
@@ -277,6 +278,150 @@
         </div>
     </div>
 </section>
+
+
+<section class="relative w-full overflow-hidden bg-white border-t border-gray-100">
+
+    <div class="relative max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16
+                py-16 sm:py-20 lg:py-24">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 items-center
+                    gap-10 lg:gap-16 xl:gap-24">
+
+            <!-- LEFT CONTENT -->
+            <div class="relative z-10 order-1 max-w-2xl">
+
+                <!-- Eyebrow -->
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-9 h-[2px] bg-[#29B24A]"></span>
+                    <span class="text-xs sm:text-sm font-semibold
+                                 tracking-[0.22em] text-[#29B24A] uppercase">
+                        Professional Aesthetic Devices
+                    </span>
+                </div>
+
+                <!-- Heading -->
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl
+                           xl:text-[58px] font-bold leading-[1.12]
+                           tracking-tight text-gray-950">
+
+                    DR. PEN DEVICES
+
+                    <span class="block text-[#0278BD] mt-2">
+                        MICRONEEDLING
+                    </span>
+                </h2>
+
+                <!-- Description -->
+                <p class="mt-6 text-sm sm:text-base lg:text-lg
+                          text-gray-500 leading-relaxed max-w-xl">
+                    Discover advanced microneedling technology designed
+                    for precision treatments. Support collagen production,
+                    improve skin texture, and address the appearance of
+                    scars and fine lines.
+                </p>
+
+                <!-- Feature highlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-[#0278BD]/10
+                                    flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-[#0278BD]"
+                                 viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <path d="M5 12l4 4L19 6"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">
+                            Precision Treatment
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-[#29B24A]/10
+                                    flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-[#29B24A]"
+                                 viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <path d="M5 12l4 4L19 6"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">
+                            Professional Device
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- CTA -->
+                <div class="mt-9">
+                    <a href="/shop"
+                       class="inline-flex items-center justify-center gap-4
+                              bg-[#29B24A] hover:bg-[#239c3d]
+                              text-white font-semibold text-sm sm:text-base
+                              px-8 py-4 rounded-full
+                              shadow-[0_8px_24px_rgba(41,178,74,0.18)]
+                              hover:shadow-[0_10px_28px_rgba(41,178,74,0.28)]
+                              hover:-translate-y-1
+                              transition-all duration-300">
+
+                        Explore Devices
+
+                        <svg class="w-5 h-5 transition-transform duration-300
+                                    group-hover:translate-x-1"
+                             viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PRODUCT IMAGE -->
+            <div class="relative order-2 w-full flex items-center
+                        justify-center min-w-0">
+
+                <!-- Decorative background -->
+                <div class="absolute w-[75%] aspect-square
+                            rounded-full bg-[#0278BD]/[0.045]">
+                </div>
+
+                <div class="absolute w-[58%] aspect-square
+                            rounded-full border border-[#29B24A]/20">
+                </div>
+
+                <!-- Green accent -->
+                <div class="absolute top-[15%] right-[12%]
+                            w-4 h-4 rounded-full bg-[#29B24A]/70">
+                </div>
+
+                <!-- Blue accent -->
+                <div class="absolute bottom-[17%] left-[12%]
+                            w-3 h-3 rounded-full bg-[#0278BD]/60">
+                </div>
+
+                <!-- Product -->
+                <img
+                    src={DrPenImage}
+                    alt="Dr. Pen professional microneedling device"
+                    class="relative z-10 w-full max-w-[420px]
+                           sm:max-w-[500px] lg:max-w-[560px]
+                           h-[280px] sm:h-[380px] lg:h-[460px]
+                           object-contain
+                           hover:scale-[1.03]
+                           transition-transform duration-700"
+                    loading="lazy"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 
 
 
