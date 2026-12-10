@@ -151,21 +151,12 @@
     <!-- RIGHT ACTIONS -->
     <div class="navbar-actions">
         <a href="/cart" class="cart-link" aria-label="Shopping cart">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <circle cx="9" cy="21" r="1" />
-                <circle cx="20" cy="21" r="1" />
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                <title>shopping-bag</title>
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75">
+                    <path d="M4.36 3.91 Q5.52 2.28 7.52 2.28 L16.48 2.28 Q18.48 2.28 19.64 3.91 L20.02 4.43 Q21.18 6.06 21.18 8.06 L21.18 19.72 Q21.18 21.72 19.18 21.72 L4.82 21.72 Q2.82 21.72 2.82 19.72 L2.82 8.06 Q2.82 6.06 3.98 4.43 Z"/><path d="M3.13 6.06 L20.87 6.06"/><path d="M8.22 10.38 A3.78 3.78 0 0 0 15.78 10.38"/>
+                </g>
             </svg>
         </a>
 
