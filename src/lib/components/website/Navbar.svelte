@@ -144,7 +144,7 @@
         {/if}
     </div>
 
-    <a href="/about" class="nav-link">About Us</a>
+    <a href="/" class="nav-link">Home</a>
     <a href="/contact" class="nav-link">Contact Us</a>
 </nav>
 
@@ -249,7 +249,7 @@
                 {/if}
             </div>
 
-            <a href="/about" class="drawer-main-link" onclick={closeMenu}>About us</a>
+            <a href="/" class="drawer-main-link" onclick={closeMenu}>Home</a>
             <a href="/contact" class="drawer-main-link" onclick={closeMenu}>Contact us</a>
         </div>
 
