@@ -50,8 +50,8 @@
 
   	<hr class="my-6 border-gray-200 sm:mx-auto lg:my-8 dark:border-gray-700" />
 
-  	<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    	<FooterCopyright href="/" by="Derma Glow" />
+  	<div class="flex justify-center">
+    	<FooterCopyright href="/" by="Software Factory" />
   	</div>
 </Footer>
 
