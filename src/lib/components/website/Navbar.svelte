@@ -60,7 +60,6 @@
 
     onMount(loadNavigation);
 
-    // lock page scroll while the drawer is open
     $effect(() => {
         document.body.style.overflow = mobileOpen ? 'hidden' : '';
         return () => {
@@ -78,7 +77,6 @@
         activeCategory = null;
     }
 
-    // hover only for a real mouse, so touch devices don't open then instantly close
     function handlePointerEnter(event: PointerEvent) {
         if (event.pointerType === 'mouse') shopOpen = true;
     }
@@ -107,19 +105,8 @@
    <nav class="desktop-nav" aria-label="Main navigation">
     <a href="/" class="nav-link">Home</a>
 
-    <div
-        class="shop-wrapper"
-        role="presentation"
-        onpointerenter={handlePointerEnter}
-        onpointerleave={handlePointerLeave}
-    >
-        <button
-            class="nav-link"
-            class:active={shopOpen}
-            onclick={() => (shopOpen = !shopOpen)}
-            aria-expanded={shopOpen}
-            aria-controls="shop-mega-menu"
-        >
+    <div class="shop-wrapper" role="presentation" onpointerenter={handlePointerEnter} onpointerleave={handlePointerLeave}>
+        <button class="nav-link" class:active={shopOpen} onclick={() => (shopOpen = !shopOpen)} aria-expanded={shopOpen} aria-controls="shop-mega-menu">
             Shop
             <span class="chevron" class:chevron-open={shopOpen}></span>
         </button>
@@ -208,17 +195,9 @@
 {/if}
 
 <!-- MOBILE DRAWER -->
-<aside
-    class="mobile-drawer"
-    class:drawer-open={mobileOpen}
-    inert={!mobileOpen}
-    aria-label="Mobile navigation"
->
+<aside class="mobile-drawer" class:drawer-open={mobileOpen} inert={!mobileOpen} aria-label="Mobile navigation">
     <div class="drawer-header">
-        <a href="/" onclick={closeMenu}>
-            <img src={logo} alt="Derma Glow" />
-        </a>
-
+        <a href="/" onclick={closeMenu}><img src={logo} alt="Derma Glow" /></a>
         <button class="close-drawer" onclick={closeMenu} aria-label="Close navigation">
             &times;
         </button>
@@ -270,10 +249,7 @@
                                             </a>
 
                                             {#each category.subcategories as sub (sub.id)}
-                                                <a
-                                                    href={`/shop?categoryId=${category.id}&subcategoryId=${sub.id}`}
-                                                    onclick={closeMenu}
-                                                >
+                                                <a href={`/shop?categoryId=${category.id}&subcategoryId=${sub.id}`} onclick={closeMenu} >
                                                     {sub.name}
                                                 </a>
                                             {/each}
@@ -527,7 +503,7 @@
 }
 
 .menu-toggle {
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -549,7 +525,8 @@
 
     transition: width 0.2s ease;
 }
-.menu-toggle:hover span:last-child {
+.menu-toggle:hover span:last-child,
+.menu-toggle:focus-visible span:last-child {
     width: 16px;
 }
 /* Mobile overlay */
@@ -586,10 +563,19 @@
         visibility 0.35s;
 }
 
+.mobile-drawer {
+    transform: translateX(105%);
+    visibility: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.35s;
+}
+
 .mobile-drawer.drawer-open {
     transform: translateX(0);
     visibility: visible;
 }
+
 
 .drawer-header {
     height: var(--nav-height-mobile);
@@ -785,7 +771,9 @@
         color: var(--nav-blue);
     }
 
-    /* Keep the rest of your existing mobile CSS */
+    .menu-toggle {
+        display: flex;
+    }
 }
 
 @media (min-width: 769px) {
