@@ -14,7 +14,7 @@
 
     let activeIndex = $state(0);
     let direction = $state(1);
-    
+
     const images = [
         { src: Image1, title: "Image 1" },
         { src: Image3, title: "Image 2" }
@@ -122,10 +122,9 @@
             </div>
 
             <p class="text-sm sm:text-base lg:text-lg text-[#767676] leading-relaxed mt-5 max-w-2xl mx-auto lg:mx-0">
-                DermaGlow Aesthetics Ltd is a leading distributor
-                of advanced medical aesthetic products in Nigeria.
-                We partner with trusted professionals to deliver
-                exceptional aesthetic solutions.
+                Our core mission is to empower aestheticprofessionals 
+                with safe, and effective solutionsthat 
+                enhance beauty.
             </p>
         </div>
         <!-- Image: second on mobile, first on desktop -->
@@ -142,25 +141,30 @@
             <!-- Quality -->
             <div class="border border-gray-300 rounded-br-4xl p-5 sm:p-6 space-y-3">
                 <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
-                <div class="font-bold text-lg sm:text-xl">Quality</div>
+                <div class="font-bold text-lg sm:text-xl">Who We Are</div>
 
                 <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
-                    DermaGlow Aesthetics Ltd is a leading
-                    distributor of advanced medical aesthetic
-                    products. We partner with trusted
-                    professionals.
+                    DermaGlow Aesthetics Ltd is a leading distributor 
+                    of advanced medical aesthetic products in Nigeria. 
+                    We partner with trusted international manufacturers to
+                    deliver safe, high-quality, and results-driven
+                    solutions to clinics and professionals. We don’t just 
+                    supply products we help clinics grow, increase revenue, and deliver
+                    outstanding patient results.
                 </p>
             </div>
 
             <!-- Excellence -->
             <div class="border border-gray-300 rounded-tl-4xl p-5 sm:p-6 space-y-3">
                 <AwardOutline class="shrink-0 h-9 w-9 sm:h-11 sm:w-11 text-[#0278BD]"/>
-                <div class="font-bold text-lg sm:text-xl">Excellence</div>
+                <div class="font-bold text-lg sm:text-xl">Our Mission</div>
 
                 <p class="text-sm sm:text-[15px] text-[#767676] leading-relaxed">
-                    We are committed to delivering exceptional
-                    products and outstanding customer
-                    experiences.
+                    To empower aesthetic professionals with
+                    safe, effective, and innovative solutions that
+                    deliver real clinical results, enhance patient
+                    confidence, and build long-term success
+                    for our partners.
                 </p>
             </div>
         </div>
