@@ -14,29 +14,22 @@
 	<header class="header">
 		<nav class="breadcrumb" aria-label="Breadcrumb">
 			<a href="/shop">Shop</a>
-
 			{#if data.category}
 				<span>/</span>
 				<a href={`/shop?categoryId=${data.category.id}`}>{data.category.name}</a>
 			{/if}
-
 			{#if data.subcategory}
 				<span>/</span>
 				<span class="current">{data.subcategory.name}</span>
 			{/if}
 		</nav>
-
 		<h1>{title}</h1>
 		<p class="count">{data.products.length} products</p>
 	</header>
 
 	{#if data.category && data.subcategories.length > 0}
 		<div class="chips">
-			<a
-				href={`/shop?categoryId=${data.category.id}`}
-				class="chip"
-				class:selected={!data.subcategory}
-			>
+			<a href={`/shop?categoryId=${data.category.id}`} class="chip" class:selected={!data.subcategory}>
 				All
 			</a>
 

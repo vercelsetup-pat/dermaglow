@@ -97,10 +97,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </svelte:head>
 
 <!--Hero Caoursel Section-->
@@ -116,16 +113,12 @@
 </div>
 
 <!--Who we are-->
-
-
 <section class="relative w-full overflow-hidden bg-white border-b border-gray-100">
     <div class="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-20 lg:py-28">
         <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16 xl:gap-24">
 
             <!-- LEFT COLUMN: INTRODUCTION, MOBILE IMAGE, VISION & MISSION -->
             <div class="order-1 w-full min-w-0">
-
-                <!-- Eyebrow -->
                 <div class="flex items-center gap-3 mb-5">
                     <span class="w-9 h-[2px] bg-[#29B24A]"></span>
                     <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#29B24A]">
@@ -133,13 +126,11 @@
                     </span>
                 </div>
 
-                <!-- Heading -->
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-bold tracking-tight text-gray-950 leading-[1.15]">
                     Empowering Beauty
                     <span class="block text-[#0278BD] mt-2">Through Innovation.</span>
                 </h2>
 
-                <!-- Introduction -->
                 <div class="mt-6 space-y-4 max-w-2xl">
                     <p class="text-sm sm:text-base text-gray-500 leading-[1.9]">
                         DermaGlow Aesthetics Ltd is a distributor of advanced medical aesthetic products, partnering with trusted international manufacturers to bring innovative solutions to aesthetic professionals.
@@ -149,7 +140,6 @@
                     </p>
                 </div>
 
-                <!-- IMAGE: SHOWN HERE ON MOBILE, IN RIGHT COLUMN ON DESKTOP -->
                 <div class="lg:hidden mt-8 sm:mt-10">
                     <div class="relative w-full max-w-[520px] mx-auto">
                         <div class="absolute inset-[8%] rounded-full bg-[#0278BD]/[0.055]"></div>
@@ -185,7 +175,6 @@
                 <!-- VISION & MISSION -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-9">
 
-                    <!-- Vision -->
                     <div class="group relative overflow-hidden border border-gray-200 rounded-2xl p-5 sm:p-6 hover:border-[#0278BD]/40 hover:shadow-[0_12px_35px_rgba(2,120,189,0.08)] hover:-translate-y-1 transition-all duration-300">
                         <div class="flex items-center justify-between mb-5">
                             <div class="w-11 h-11 rounded-xl bg-[#0278BD]/10 flex items-center justify-center">
@@ -222,8 +211,6 @@
                         <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-[#29B24A] group-hover:w-full transition-all duration-500"></div>
                     </div>
                 </div>
-
-               
             </div>
 
             <!-- RIGHT COLUMN: IMAGE ON DESKTOP -->
@@ -256,13 +243,9 @@
                 <span class="absolute top-12 right-[12%] w-4 h-4 bg-[#29B24A] rounded-full shadow-lg shadow-[#29B24A]/20"></span>
                 <span class="absolute bottom-20 right-[5%] w-3 h-3 bg-[#0278BD] rounded-full"></span>
             </div>
-
         </div>
     </div>
 </section>
-
-
-
 
 <!--Shop The product-->
 <section class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 md:py-16">
@@ -373,40 +356,21 @@
 
 <!--Dr. pen product-->
 <section class="relative w-full overflow-hidden bg-white border-t border-gray-100">
-
-    <div class="relative max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16
-                py-16 sm:py-20 lg:py-24">
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 items-center
-                    gap-10 lg:gap-16 xl:gap-24">
-
-            <!-- LEFT CONTENT -->
+    <div class="relative max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16 xl:gap-24">
             <div class="relative z-10 order-1 max-w-2xl">
-
-                <!-- Eyebrow -->
                 <div class="flex items-center gap-3 mb-6">
                     <span class="w-9 h-[2px] bg-[#29B24A]"></span>
-                    <span class="text-xs sm:text-sm font-semibold
-                                 tracking-[0.22em] text-[#29B24A] uppercase">
+                    <span class="text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#29B24A] uppercase">
                         Professional Aesthetic Devices
                     </span>
                 </div>
 
-                <!-- Heading -->
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl
-                           xl:text-[58px] font-bold leading-[1.12]
-                           tracking-tight text-gray-950">
-
-                    DR. PEN DEVICES
-
-                    <span class="block text-[#0278BD] mt-2">
-                        MICRONEEDLING
-                    </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[58px] font-bold leading-[1.12]tracking-tight text-gray-950">
+                    DR. PEN DEVICES<span class="block text-[#0278BD] mt-2"> MICRONEEDLING</span>
                 </h2>
 
-                <!-- Description -->
-                <p class="mt-6 text-sm sm:text-base lg:text-lg
-                          text-gray-500 leading-relaxed max-w-xl">
+                <p class="mt-6 text-sm sm:text-base lg:text-lg text-gray-500 leading-relaxed max-w-xl">
                     Discover advanced microneedling technology designed
                     for precision treatments. Support collagen production,
                     improve skin texture, and address the appearance of
@@ -415,35 +379,23 @@
 
                 <!-- Feature highlights -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-[#0278BD]/10
-                                    flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4 text-[#0278BD]"
-                                 viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2">
+                        <div class="w-9 h-9 rounded-full bg-[#0278BD]/10 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-[#0278BD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12l4 4L19 6"/>
                             </svg>
                         </div>
-                        <span class="text-sm font-medium text-gray-700">
-                            Precision Treatment
-                        </span>
+                        <span class="text-sm font-medium text-gray-700"> Precision Treatment</span>
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-[#29B24A]/10
-                                    flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4 text-[#29B24A]"
-                                 viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2">
+                        <div class="w-9 h-9 rounded-full bg-[#29B24A]/10 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-[#29B24A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12l4 4L19 6"/>
                             </svg>
                         </div>
-                        <span class="text-sm font-medium text-gray-700">
-                            Professional Device
-                        </span>
+                        <span class="text-sm font-medium text-gray-700">Professional Device</span>
                     </div>
-
                 </div>
 
                 <!-- CTA -->
@@ -460,57 +412,28 @@
 
                         Explore Devices
 
-                        <svg class="w-5 h-5 transition-transform duration-300
-                                    group-hover:translate-x-1"
-                             viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 12h14M13 6l6 6-6 6"/>
                         </svg>
                     </a>
                 </div>
-
             </div>
 
             <!-- RIGHT PRODUCT IMAGE -->
-            <div class="relative order-2 w-full flex items-center
-                        justify-center min-w-0">
-
-                <!-- Decorative background -->
-                <div class="absolute w-[75%] aspect-square
-                            rounded-full bg-[#0278BD]/[0.045]">
-                </div>
-
-                <div class="absolute w-[58%] aspect-square
-                            rounded-full border border-[#29B24A]/20">
-                </div>
-
-                <!-- Green accent -->
-                <div class="absolute top-[15%] right-[12%]
-                            w-4 h-4 rounded-full bg-[#29B24A]/70">
-                </div>
-
-                <!-- Blue accent -->
-                <div class="absolute bottom-[17%] left-[12%]
-                            w-3 h-3 rounded-full bg-[#0278BD]/60">
-                </div>
-
-                <!-- Product -->
-                <img
-                    src={DrPenImage}
-                    alt="Dr. Pen professional microneedling device"
-                    class="relative z-10 w-full max-w-[420px]
+            <div class="relative order-2 w-full flex items-center justify-center min-w-0">
+                <div class="absolute w-[75%] aspect-square rounded-full bg-[#0278BD]/[0.045]"></div>
+                <div class="absolute w-[58%] aspect-square rounded-full border border-[#29B24A]/20"></div>
+                <div class="absolute top-[15%] right-[12%] w-4 h-4 rounded-full bg-[#29B24A]/70"></div>
+                <div class="absolute bottom-[17%] left-[12%] w-3 h-3 rounded-full bg-[#0278BD]/60"></div>
+                <img src={DrPenImage}  alt="Dr. Pen professional microneedling device" class="relative z-10 w-full max-w-[420px]
                            sm:max-w-[500px] lg:max-w-[560px]
                            h-[280px] sm:h-[380px] lg:h-[460px]
                            object-contain
                            hover:scale-[1.03]
                            transition-transform duration-700"
-                    loading="lazy"
-                />
-
+                    loading="lazy"/>
             </div>
-
         </div>
-
     </div>
 </section>
 
