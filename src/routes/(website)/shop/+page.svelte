@@ -1,158 +1,205 @@
+
 <script lang="ts">
-	import ProductCard from '#lib/components/website/ProductCard.svelte';
+    import ProductCard from '#lib/components/website/ProductCard.svelte';
 
-	let { data } = $props();
+    let { data } = $props();
 
-	const title = $derived(data.subcategory?.name ?? data.category?.name ?? 'All products');
+    const title = $derived(
+        data.subcategory?.name ?? data.category?.name ?? 'All Products'
+    );
+
+    const selectedCategory = $derived(
+        data.subcategory?.id
+            ? `subcategory-${data.subcategory.id}`
+            : 'all'
+    );
 </script>
 
 <svelte:head>
-	<title>{title} | Derma Glow</title>
+    <title>{title} | Derma Glow</title>
 </svelte:head>
 
 <section class="shop">
-	<header class="header">
-		<nav class="breadcrumb" aria-label="Breadcrumb">
-			<a href="/shop">Shop</a>
-			{#if data.category}
-				<span>/</span>
-				<a href={`/shop?categoryId=${data.category.id}`}>{data.category.name}</a>
-			{/if}
-			{#if data.subcategory}
-				<span>/</span>
-				<span class="current">{data.subcategory.name}</span>
-			{/if}
-		</nav>
-		<h1>{title}</h1>
-		<p class="count">{data.products.length} products</p>
-	</header>
+    {#if data.category && data.subcategories.length > 0}
+        <div class="category-filter mt-14">
+            <label for="category-select">Browse category</label>
 
-	{#if data.category && data.subcategories.length > 0}
-		<div class="chips">
-			<a href={`/shop?categoryId=${data.category.id}`} class="chip" class:selected={!data.subcategory}>
-				All
-			</a>
+            <div class="select-wrapper">
+                <select
+                    id="category-select"
+                    value={selectedCategory}
+                    onchange={(event) => {
+                        const value = event.currentTarget.value;
 
-			{#each data.subcategories as sub (sub.id)}
-				<a
-					href={`/shop?categoryId=${data.category.id}&subcategoryId=${sub.id}`}
-					class="chip"
-					class:selected={data.subcategory?.id === sub.id}
-				>
-					{sub.name}
-				</a>
-			{/each}
-		</div>
-	{/if}
+                        if (value === 'all') {
+                            window.location.href = `/shop?categoryId=${data.category.id}`;
+                        } else {
+                            const subcategoryId = value.replace('subcategory-', '');
+                            window.location.href =
+                                `/shop?categoryId=${data.category.id}&subcategoryId=${subcategoryId}`;
+                        }
+                    }}
+                >
+                    <option value="all">
+                        All {data.category.name}
+                    </option>
 
-	{#if data.products.length === 0}
-		<p class="empty">No products found here yet.</p>
-	{:else}
-		<div class="grid">
-			{#each data.products as product (product.id)}
-				<ProductCard {product} />
-			{/each}
-		</div>
-	{/if}
+                    {#each data.subcategories as sub (sub.id)}
+                        <option value={`subcategory-${sub.id}`}>
+                            {sub.name}
+                        </option>
+                    {/each}
+                </select>
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="select-icon"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m6 9 6 6 6-6"
+                    />
+                </svg>
+            </div>
+        </div>
+    {/if}
+
+    {#if data.products.length === 0}
+        <div class="empty">
+            <p>No products found here yet.</p>
+        </div>
+    {:else}
+        <div class="grid">
+            {#each data.products as product (product.id)}
+                <ProductCard {product} />
+            {/each}
+        </div>
+    {/if}
 </section>
 
 <style>
-	.shop {
-		width: min(100% - 10%, 1300px);
-		margin: 0 auto;
-		padding: 40px 0 70px;
-	}
+    .shop {
+        width: min(100% - 10%, 1300px);
+        margin: 0 auto;
+        padding: 42px 0 80px;
+    }
 
-	.header {
-		margin-bottom: 26px;
-	}
+    .category-filter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
 
-	.breadcrumb {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		margin-bottom: 10px;
-		font-size: 13px;
-		color: #6b7a72;
-	}
+    .category-filter label {
+        color: #444;
+        font-size: 14px;
+        font-weight: 500;
+    }
 
-	.breadcrumb a {
-		color: inherit;
-		text-decoration: none;
-	}
+    .select-wrapper {
+        position: relative;
+        width: 240px;
+    }
 
-	.breadcrumb a:hover {
-		color: var(--color-primary, #29b24a);
-	}
+    .select-wrapper select {
+        width: 100%;
+        height: 44px;
+        appearance: none;
+        padding: 0 42px 0 15px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        outline: none;
+        background: #fff;
+        color: #303030;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+    }
 
-	.breadcrumb .current {
-		color: #1f2a24;
-	}
+    .select-wrapper select:hover,
+    .select-wrapper select:focus {
+        border-color: #0278bd;
+    }
 
-	h1 {
-		margin: 0;
-		font-size: clamp(26px, 3vw, 34px);
-		font-weight: 600;
-		color: #1f2a24;
-	}
+    .select-icon {
+        position: absolute;
+        top: 50%;
+        right: 14px;
+        width: 17px;
+        height: 17px;
+        color: #777;
+        pointer-events: none;
+        transform: translateY(-50%);
+    }
 
-	.count {
-		margin: 6px 0 0;
-		font-size: 14px;
-		color: #6b7a72;
-	}
+    /* Product grid */
 
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-		margin-bottom: 32px;
-	}
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px 24px;
+    }
 
-	.chip {
-		padding: 8px 18px;
-		border: 1px solid #e3ebe5;
-		border-radius: 999px;
-		font-size: 14px;
-		color: #3d4a43;
-		text-decoration: none;
-		transition:
-			background 0.2s ease,
-			color 0.2s ease,
-			border-color 0.2s ease;
-	}
+    .empty {
+        padding: 70px 20px;
+        text-align: center;
+        color: #858585;
+        font-size: 14px;
+    }
 
-	.chip:hover {
-		border-color: var(--color-primary, #29b24a);
-		color: var(--color-primary, #29b24a);
-	}
+    @media (max-width: 1024px) {
+        .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px 18px;
+        }
+    }
 
-	.chip.selected {
-		background: var(--color-primary, #29b24a);
-		border-color: var(--color-primary, #29b24a);
-		color: #fff;
-	}
+    @media (max-width: 768px) {
+        .shop {
+            width: calc(100% - 36px);
+            padding: 30px 0 55px;
+        }
 
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-		gap: 28px;
-	}
+        .header {
+            margin-bottom: 24px;
+        }
 
-	.empty {
-		padding: 60px 0;
-		text-align: center;
-		color: #6b7a72;
-	}
+        h1 {
+            font-size: 27px;
+        }
 
-	@media (max-width: 768px) {
-		.shop {
-			padding: 28px 0 50px;
-		}
+        .category-filter {
+            align-items: stretch;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
 
-		.grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 18px;
-		}
-	}
+        .select-wrapper {
+            width: 100%;
+        }
+
+        .grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px 14px;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .shop {
+            width: calc(100% - 28px);
+        }
+
+        .grid {
+            gap: 22px 10px;
+        }
+    }
 </style>
