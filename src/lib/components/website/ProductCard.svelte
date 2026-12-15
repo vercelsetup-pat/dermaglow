@@ -1,7 +1,7 @@
-
 <script lang="ts">
     import type { Product } from '#lib/types.ts';
     import { PlusOutline, CloseOutline } from 'flowbite-svelte-icons';
+    import { addToCart } from './cart.svelte.ts';
 
     type CardProduct = Pick<
         Product,
@@ -38,8 +38,20 @@
         quantity++;
     }
 
-    function addToCart() {
-        // TODO: Implement cart functionality later.
+    function handleAddToCart() {
+        addToCart(
+            {
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                imageUrl: product.imageUrl
+            },
+            quantity
+        );
+
+        console.log(`${product.name} added to cart`);
+
+        closeModal();
     }
 </script>
 
@@ -87,6 +99,7 @@
             }
         }}
     >
+        <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
         <section
             class="product-modal"
             role="dialog"
@@ -183,7 +196,7 @@
                     <button
                         type="button"
                         class="cart-button"
-                        onclick={addToCart}
+                        onclick={handleAddToCart}
                     >
                         <PlusOutline class="w-5 h-5" />
                         Add to Cart

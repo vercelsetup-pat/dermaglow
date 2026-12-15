@@ -4,6 +4,8 @@
     import { fly, slide } from 'svelte/transition';
     import type { Category, Subcategory } from '#lib/types.ts';
     import logo from '#lib/assets/logo2.png';
+    import { cartItems } from './cart.svelte.ts';
+    import CartDrawer from './CartDrawer.svelte';
 
     type NavigationCategory = Category & {
         subcategories: Subcategory[];
@@ -17,7 +19,13 @@
     let mobileOpen = $state(false);
     let mobileShopOpen = $state(false);
     let activeCategory = $state<Id | null>(null);
-
+    let cartOpen = $state(false);
+    const cartCount = $derived(
+        cartItems.reduce(
+            (total, item) => total + item.quantity,
+            0
+        )
+    );
     async function loadNavigation() {
         loading = true;
 
@@ -173,29 +181,36 @@
 
     <!-- RIGHT ACTIONS -->
     <div class="navbar-actions">
-        <a href="/cart" class="cart-link" aria-label="Shopping cart">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="1em"
-                height="1em"
-                viewBox="0 0 24 24"
-            >
-                <title>shopping-bag</title>
-                <g
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.75"
+        <button class="cart-link" onclick={() => (cartOpen = true)} aria-label={`Shopping cart, ${cartCount} items`}>
+            <span class="cart-icon-wrapper">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 24 24"
                 >
-                    <path
-                        d="M4.36 3.91 Q5.52 2.28 7.52 2.28 L16.48 2.28 Q18.48 2.28 19.64 3.91 L20.02 4.43 Q21.18 6.06 21.18 8.06 L21.18 19.72 Q21.18 21.72 19.18 21.72 L4.82 21.72 Q2.82 21.72 2.82 19.72 L2.82 8.06 Q2.82 6.06 3.98 4.43 Z"
-                    />
-                    <path d="M3.13 6.06 L20.87 6.06" />
-                    <path d="M8.22 10.38 A3.78 3.78 0 0 0 15.78 10.38" />
-                </g>
-            </svg>
-        </a>
+                    <title>shopping-bag</title>
+                    <g
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.75"
+                    >
+                        <path
+                            d="M4.36 3.91 Q5.52 2.28 7.52 2.28 L16.48 2.28 Q18.48 2.28 19.64 3.91 L20.02 4.43 Q21.18 6.06 21.18 8.06 L21.18 19.72 Q21.18 21.72 19.18 21.72 L4.82 21.72 Q2.82 21.72 2.82 19.72 L2.82 8.06 Q2.82 6.06 3.98 4.43 Z"
+                        />
+                        <path d="M3.13 6.06 L20.87 6.06" />
+                        <path d="M8.22 10.38 A3.78 3.78 0 0 0 15.78 10.38" />
+                    </g>
+                </svg>
+                {#if cartCount > 0}
+                    <span class="cart-count">
+                        {cartCount > 99 ? '99+' : cartCount}
+                    </span>
+                {/if}
+            </span>
+        </button>
 
         <!-- MOBILE MENU BUTTON -->
         <button
@@ -209,6 +224,7 @@
             <span></span>
         </button>
     </div>
+    <CartDrawer bind:open={cartOpen} />
 </header>
 
 <!-- MOBILE OVERLAY -->
@@ -470,6 +486,35 @@
     .close-drawer:focus-visible {
         outline: 2px solid var(--nav-text);
         outline-offset: 5px;
+    }
+
+    .cart-icon-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -9px;
+        right: -10px;
+
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50px;
+        background: #29b24a;
+        color: #ffffff;
+
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1;
     }
 
     /* CHEVRON */
