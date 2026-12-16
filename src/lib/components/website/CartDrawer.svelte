@@ -1,6 +1,7 @@
 
 <script lang="ts">
     import { fly } from 'svelte/transition';
+    import { CloseOutline } from 'flowbite-svelte-icons';
     import {
         cartItems,
         updateCartQuantity,
@@ -40,10 +41,10 @@
         <!--Header SHopping Cart-->
         <div class="cart-header">
             <div>
-                <h2>Cart {cartItems.length}</h2>
+                <h2>Shopping Cart</h2>
             </div>
             <button class="close-button" onclick={closeDrawer} aria-label="Close shopping cart">
-                &times;
+               <CloseOutline class="shrink-0 h-5 w-5" />
             </button>
         </div>
 
@@ -51,7 +52,7 @@
             {#if cartItems.length === 0}
                 <div class="empty-cart">
                     <div class="empty-icon">
-                        <svg viewBox="0 0 24 24" fill="none">
+                       <svg viewBox="0 0 24 24" fill="none">
                             <path
                                 d="M4 8h16l-1.5 12h-13L4 8Z"
                                 stroke="currentColor"
@@ -69,10 +70,7 @@
 
                     <h3>Your cart is empty</h3>
                     <p>Discover our products and add your favorites.</p>
-
-                    <button class="continue-button" onclick={closeDrawer}>
-                        Continue Shopping
-                    </button>
+                    <button class="continue-button" onclick={closeDrawer}> Continue Shopping</button>
                 </div>
             {:else}
                 <div class="cart-items">
@@ -143,10 +141,6 @@
                 <button class="checkout-button" onclick={handleCheckout}>
                     Proceed to Checkout
                 </button>
-
-                <button class="continue-link" onclick={closeDrawer}>
-                    Continue Shopping
-                </button>
             </div>
         {/if}
     </aside>
@@ -205,6 +199,9 @@
     .close-button {
         width: 35px;
         height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         border: none;
         border-radius: 50%;
         background: #f5f7f8;
@@ -239,10 +236,11 @@
         color: #29b24a;
     }
 
-    .empty-icon svg {
+     .empty-icon svg {
         width: 30px;
         height: 30px;
     }
+   
 
     .empty-cart h3 {
         margin: 20px 0 8px;
