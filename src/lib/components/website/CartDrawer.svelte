@@ -86,9 +86,7 @@
 
                             <div class="product-details">
                                 <h3>{item.name}</h3>
-                                <p class="product-price">
-                                    ${item.price.toFixed(2)}
-                                </p>
+                                <p class="product-price">${item.price.toFixed(2)}</p>
 
                                 <div class="item-actions">
                                     <div class="quantity-control">
