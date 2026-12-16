@@ -58,6 +58,53 @@ export const products = pgTable('products', {
   ]
 );
 
+
+// 4. Orders
+export const orders = pgTable(
+    'orders',
+    {
+        id: uuid('id').defaultRandom().primaryKey(),
+        firstName: varchar('first_name', { length: 255 }).notNull(),
+        lastName: varchar('last_name', { length: 255 }).notNull(),
+        email: varchar('email', { length: 255 }).notNull(),
+        phone: varchar('phone', { length: 50 }).notNull(),
+
+        country: varchar('country', { length: 100 }).notNull(),
+        address: text('address').notNull(),
+        apartment: varchar('apartment', { length: 255 }),
+        city: varchar('city', { length: 150 }).notNull(),
+        postalCode: varchar('postal_code', { length: 30 }),
+        deliveryNotes: text('delivery_notes'),
+
+        paymentMethod: varchar('payment_method', { length: 50 }).notNull().default('manual_bank_transfer'),
+        paymentStatus: varchar('payment_status', { length: 50 }).notNull().default('pending'),
+        status: varchar('status', { length: 50 }).notNull().default('pending_confirmation'),
+        subtotal: numeric('subtotal', { precision: 10, scale: 2}).notNull(),
+        shippingCost: numeric('shipping_cost', { precision: 10, scale: 2}),
+        total: numeric('total', { precision: 10,scale: 2 }),
+        currency: varchar('currency', { length: 10 }).notNull().default('USD'),
+        createdAt: timestamp('created_at').defaultNow().notNull(),
+        updatedAt: timestamp('updated_at').defaultNow().notNull()
+    }
+);
+
+
+// 5. Order Items
+export const orderItems = pgTable(
+    'order_items',
+    {
+        id: uuid('id').defaultRandom().primaryKey(),
+        orderId: uuid('order_id').notNull().references(() => orders.id, { onDelete: 'cascade' }),
+        productId: uuid('product_id').references(() => products.id, { onDelete: 'set null' }),
+        productName: varchar('product_name', { length: 255 }).notNull(),
+        imageUrl: text('image_url'),
+        unitPrice: numeric('unit_price', { precision: 10, scale: 2}).notNull(),
+        quantity: integer('quantity').notNull(),
+        lineTotal: numeric('line_total', { precision: 10, scale: 2}).notNull()
+    }
+);
+
+
 export const categoriesRelations = relations(categories, ({ many }) => ({
     subcategories: many(subcategories),
     products: many(products)
@@ -75,7 +122,6 @@ export const productsRelations = relations(products,({ one }) => ({
     subcategory: one(subcategories, { fields: [products.subcategoryId], references: [subcategories.id]})
   })
 );
-
 
 export type Category = typeof categories.$inferSelect;
 export type NewCategory = typeof categories.$inferInsert;
