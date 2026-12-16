@@ -9,6 +9,10 @@
         getCartTotal
     } from './cart.svelte.ts';
 
+    import { goto } from '$app/navigation';
+
+    
+
     type Props = {
         open?: boolean;
     };
@@ -20,12 +24,13 @@
         open = false;
     }
 
-    function handleCheckout() {
-        console.log('Checkout cart:', {
-            items: cartItems.map((item) => ({ ...item })),
-            total: getCartTotal()
-        });
+   function handleCheckout() {
+        if (cartItems.length === 0) return;
+
+        open = false;
+        goto('/checkout');
     }
+
 </script>
 
 <svelte:window
