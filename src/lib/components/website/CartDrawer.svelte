@@ -13,7 +13,6 @@
     };
 
     let { open = $bindable(false) }: Props = $props();
-
     const total = $derived(getCartTotal());
 
     function closeDrawer() {
@@ -35,32 +34,15 @@
 />
 
 {#if open}
-    <div
-        class="cart-overlay"
-        role="presentation"
-        onclick={closeDrawer}
-        transition:fly={{ duration: 200, opacity: 0 }}
-    ></div>
-
+    <div class="cart-overlay" role="presentation"  onclick={closeDrawer} transition:fly={{ duration: 200, opacity: 0 }}></div>
     <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-    <aside
-        class="cart-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Shopping cart"
-        transition:fly={{ x: 420, duration: 300 }}
-    >
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" transition:fly={{ x: 420, duration: 300 }}>
+        <!--Header SHopping Cart-->
         <div class="cart-header">
             <div>
-                <h2>Shopping Cart</h2>
-                <p>{cartItems.length} different products</p>
+                <h2>Cart {cartItems.length}</h2>
             </div>
-
-            <button
-                class="close-button"
-                onclick={closeDrawer}
-                aria-label="Close shopping cart"
-            >
+            <button class="close-button" onclick={closeDrawer} aria-label="Close shopping cart">
                 &times;
             </button>
         </div>
@@ -112,21 +94,12 @@
 
                                 <div class="item-actions">
                                     <div class="quantity-control">
-                                        <button
-                                            onclick={() =>
-                                                updateCartQuantity(
-                                                    item.productId,
-                                                    item.quantity - 1
-                                                )}
-                                            aria-label="Decrease quantity"
-                                        >
+                                        <button onclick={() => updateCartQuantity(item.productId,item.quantity - 1)} aria-label="Decrease quantity">
                                             −
                                         </button>
-
                                         <span>{item.quantity}</span>
 
-                                        <button
-                                            onclick={() =>
+                                        <button onclick={() =>
                                                 updateCartQuantity(
                                                     item.productId,
                                                     item.quantity + 1

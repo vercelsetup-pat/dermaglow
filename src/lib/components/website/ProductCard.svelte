@@ -59,25 +59,14 @@
 <article class="product-card group flex flex-col">
     <div class="image-container relative">
         {#if product.imageUrl}
-            <img
-                src={product.imageUrl}
-                alt={product.name}
-                loading="lazy"
-                class="product-image"
-            />
+            <img src={product.imageUrl} alt={product.name} loading="lazy" class="product-image"/>
         {:else}
             <div class="flex h-full items-center justify-center text-sm text-gray-400">
                 No image available
             </div>
         {/if}
 
-        <button
-            type="button"
-            onclick={openModal}
-            aria-label={`View ${product.name}`}
-            title="View product"
-            class="add-button"
-        >
+        <button type="button" onclick={openModal} aria-label={`View ${product.name}`} title="View product" class="add-button">
             <PlusOutline class="w-5 h-5" />
         </button>
     </div>
@@ -90,29 +79,10 @@
 
 <!-- Product Details Modal -->
 {#if isModalOpen}
-    <div
-        class="modal-overlay"
-        role="presentation"
-        onclick={(event) => {
-            if (event.target === event.currentTarget) {
-                closeModal();
-            }
-        }}
-    >
+    <div class="modal-overlay" role="presentation" onclick={(event) => {if (event.target === event.currentTarget) {closeModal();}}}>
         <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-        <section
-            class="product-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-product-name"
-        >
-            <!-- Close Button -->
-            <button
-                type="button"
-                class="close-button"
-                onclick={closeModal}
-                aria-label="Close modal"
-            >
+        <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+            <button type="button" class="close-button" onclick={closeModal} aria-label="Close modal">
                 <CloseOutline class="w-5 h-5" />
             </button>
 
@@ -120,35 +90,17 @@
                 <!-- Product Image -->
                 <div class="modal-image-container">
                     {#if product.imageUrl}
-                        <img
-                            src={product.imageUrl}
-                            alt={product.name}
-                            class="modal-image"
-                        />
+                        <img src={product.imageUrl} alt={product.name} class="modal-image"/>
                     {:else}
-                        <div class="no-image">
-                            No image available
-                        </div>
+                        <div class="no-image">No image available</div>
                     {/if}
                 </div>
 
                 <!-- Product Information -->
                 <div class="modal-details">
-                    <span class="product-label">
-                        PRODUCT DETAILS
-                    </span>
-
-                    <h2
-                        id="modal-product-name"
-                        class="modal-product-name"
-                    >
-                        {product.name}
-                    </h2>
-
-                    <p class="modal-price">
-                        ${formattedPrice}
-                    </p>
-
+                    <span class="product-label">PRODUCT DETAILS</span>
+                    <h2 id="modal-product-name" class="modal-product-name">{product.name}</h2>
+                    <p class="modal-price">${formattedPrice}</p>
                     <div class="modal-divider"></div>
 
                     <p class="modal-description">
@@ -157,47 +109,21 @@
 
                     <!-- Quantity Selector -->
                     <div class="quantity-section">
-                        <span class="quantity-label">
-                            Quantity
-                        </span>
-
+                        <span class="quantity-label">Quantity</span>
                         <div class="quantity-control">
-                            <button
-                                type="button"
-                                onclick={decreaseQuantity}
-                                disabled={quantity <= 1}
-                                aria-label="Decrease quantity"
-                            >
+                            <button type="button" onclick={decreaseQuantity} disabled={quantity <= 1} aria-label="Decrease quantity">
                                 −
                             </button>
-
                             <span>{quantity}</span>
 
-                            <button
-                                type="button"
-                                onclick={increaseQuantity}
-                                aria-label="Increase quantity"
-                            >
+                            <button type="button" onclick={increaseQuantity} aria-label="Increase quantity">
                                 +
                             </button>
                         </div>
                     </div>
 
-                    <!-- Total Price -->
-                    <div class="modal-total">
-                        <span>Total</span>
-
-                        <strong>
-                            ${totalPrice}
-                        </strong>
-                    </div>
-
                     <!-- Add to Cart -->
-                    <button
-                        type="button"
-                        class="cart-button"
-                        onclick={handleAddToCart}
-                    >
+                    <button type="button" class="cart-button"onclick={handleAddToCart}>
                         <PlusOutline class="w-5 h-5" />
                         Add to Cart
                     </button>
