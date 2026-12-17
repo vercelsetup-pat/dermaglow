@@ -34,6 +34,8 @@
     });
 
     let submitted = $state(false);
+    let submitting = $state(false);
+    let submitError = $state('');
 
     let subtotal = $derived(
         cartItems.reduce(
@@ -46,20 +48,21 @@
         cartItems.reduce((sum, item) => sum + item.quantity, 0)
     );
 
-    function handleSubmit(event: SubmitEvent) {
-        event.preventDefault();
+async function handleSubmit(event: SubmitEvent) {
+    event.preventDefault();
 
-        if (cartItems.length === 0) {
-            return;
-        }
+    if (cartItems.length === 0 || submitting) {
+        return;
+    }
 
+    submitting = true;
+    submitError = '';
+
+    try {
         const order = {
-            orderDate: new Date().toISOString(),
-
             customer: {
                 firstName: form.firstName.trim(),
                 lastName: form.lastName.trim(),
-                fullName: `${form.firstName.trim()} ${form.lastName.trim()}`,
                 email: form.email.trim(),
                 phone: form.phone.trim()
             },
@@ -80,34 +83,48 @@
                 unitPrice: item.price,
                 quantity: item.quantity,
                 lineTotal: item.price * item.quantity
-            })),
-
-            payment: {
-                method: form.paymentMethod,
-                status: 'pending',
-                instructions: 'Our team will contact the customer to arrange the money transfer.'
-            },
-
-            summary: {
-                totalItems,
-                subtotal,
-                shippingCost: null,
-                total: null,
-                currency: 'USD'
-            },
-
-            status: 'pending_confirmation'
+            }))
         };
 
+        const response = await fetch('/api/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(order)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Unable to submit your order.'
+            );
+        }
+
         console.log(
-            'DERMA GLOW - NEW ORDER:',
-            JSON.stringify(order, null, 2)
+            'DERMA GLOW - ORDER CREATED:',
+            result.data
         );
 
+        // Clear cart only after successful database insertion
         clearCart();
-        
+
         submitted = true;
+
+    } catch (error) {
+        console.error('CHECKOUT ERROR:', error);
+
+        submitError =
+            error instanceof Error
+                ? error.message
+                : 'Something went wrong. Please try again.';
+
+    } finally {
+        submitting = false;
     }
+}
+
 
     function returnToShop() {
         goto('/');
@@ -191,7 +208,11 @@
 
                         <!-- CUSTOMER INFORMATION -->
                         <div class="checkout-main">
-
+                            {#if submitError}
+                                <div class="submit-error" role="alert">
+                                    {submitError}
+                                </div>
+                            {/if}
                             <section class="checkout-section">
                                 <div class="section-heading">
                                     <span class="section-number">01</span>
@@ -427,8 +448,9 @@
                             <button
                                 class="mobile-place-order"
                                 type="submit"
+                                disabled={submitting}
                             >
-                                Place Order
+                                {submitting ? 'Processing...' : 'Place Order'}
                             </button>
                         </div>
 
@@ -496,12 +518,15 @@
                             </p>
 
                             <button
-                                class="desktop-place-order"
-                                type="submit"
-                            >
-                                Place Order
-                                <span>→</span>
-                            </button>
+    class="desktop-place-order"
+    type="submit"
+    disabled={submitting}
+>
+    {submitting ? 'Processing...' : 'Place Order'}
+    {#if !submitting}
+        <span>→</span>
+    {/if}
+</button>
 
                             <div class="secure-note">
                                 <span>✓</span>
@@ -846,6 +871,16 @@
         color: #929da4;
         font-size: 11px;
     }
+
+    .submit-error {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #f0caca;
+    border-radius: 5px;
+    background: #fff5f5;
+    color: #b42318;
+    font-size: 13px;
+}
 
     .summary-product > strong {
         font-size: 12px;
