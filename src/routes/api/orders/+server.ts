@@ -2,17 +2,9 @@
 import type { RequestHandler } from './$types';
 import { randomUUID } from 'node:crypto';
 import { db } from '#lib/db/index.ts';
-import {
-    orders,
-    orderItems,
-    products
-} from '#lib/db/schema.ts';
+import { orders, orderItems, products} from '#lib/db/schema.ts';
 
 import { inArray, desc } from 'drizzle-orm';
-
-// =========================================
-// REQUEST TYPES
-// =========================================
 
 type CreateOrderRequest = {
     customer: {
@@ -39,11 +31,6 @@ type OrderItemData = Omit<
     typeof orderItems.$inferInsert,
     'orderId'
 >[];
-
-
-// =========================================
-// GET ALL ORDERS
-// =========================================
 
 export const GET: RequestHandler = async () => {
     try {
@@ -92,12 +79,6 @@ export const GET: RequestHandler = async () => {
         );
     }
 };
-
-
-// =========================================
-// POST NEW ORDER
-// =========================================
-
 
 export const POST: RequestHandler = async ({ request }) => {
     try {
